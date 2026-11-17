@@ -127,7 +127,7 @@ or conflicting inference state, and 500 for unexpected failures.
 The third rail view ("Activity") answers *what is the agent doing right now* —
 one neural-map canvas plus seven feed panels:
 
-- **Inference** — model calls from the HFM routing proxy (`request_log`).
+- **Inference** — historical model-call records from the local request log.
 - **Tool calls** — invocation/result pairs from Hermes `state.db`
   (`messages` joined to `sessions` for profile/session titles).
 - **Memory access** — recent and most-recalled Mnemosyne memories, plus
@@ -145,21 +145,12 @@ All sources are **read-only** (SQLite or file stat) with independent
 degradation: a missing or locked source marks its own stream `OFFLINE` and
 never fails the payload (`GET /api/activity` always returns 200 with
 per-stream `ok` flags). Sources are machine-local and overridable by env:
-`HFM_DB`, `HERMES_STATE_DB`, `MNEMOSYNE_DB`, `HERMES_CRON_DB`,
+`HERMES_STATE_DB`, `MNEMOSYNE_DB`, `HERMES_CRON_DB`,
 `HERMES_JOBS_JSON`, `HERMES_KANBAN_DB`, `HERMES_CONFIG`, `LLM_LAB_RUNS`,
 `LLM_LAB_CHECKPOINTS`.
 
-Honesty caveats baked into the UI:
-
-- The inference feed covers **HFM-routed calls only** — direct-pinned
-  provider traffic bypasses `request_log` (the known burn blind-spot).
-- When the HFM proxy is down the file is still readable; the badge says
-  `FILE` instead of `LIVE` (freshness = newest row within 60s). When data is
-  stale the collector probes HFM `/healthz` once (0.4s) so the footer can
-  distinguish "proxy down" from "up but idle" — healthz can block on provider
-  probes of dead ollama boxes, hence the short timeout.
-- HFM itself is **intentionally offline by standing decision** — the panel
-  reads its historical `request_log`; it is not a reason to run HFM.
+The inference panel is historical only. It does not probe or start a routing
+proxy, and it is not a complete accounting of provider traffic.
 
 The map is a hand-rolled 2D canvas force simulation (no chart lib, no CDN,
 matching the lab's zero-dependency rule): pods per stream, session hubs for

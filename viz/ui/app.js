@@ -400,10 +400,8 @@ const PANEL_DEFS = [
      ["SPEND", ((s.cost_cents ?? 0) / 100).toFixed(4) + " $", "routed spend"],
      ["ERRORS", String(s.errors ?? 0), "last hour"]],
    foot: s => s.freshness === "LIVE"
-     ? "Covers HFM-routed calls only."
-     : s.hfm_status === "up"
-       ? "HFM up — no routed calls recently. Covers HFM-routed calls only."
-       : "HFM proxy down — showing last file state. Covers HFM-routed calls only."},
+     ? "Recent inference records."
+     : "Showing the last recorded inference state."},
   {key: "tools", eyebrow: "TOOL CALLS", title: "Agent tools",
    cols: ["TIME", "TOOL", "KIND", "SESSION"],
    row: e => [hhmm(e.iso || e.timestamp), e.tool_name || "—", e.kind,
