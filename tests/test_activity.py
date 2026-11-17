@@ -2,12 +2,27 @@
 import json
 import sqlite3
 import time
+from pathlib import Path
 
 import pytest
 
 from viz.activity import (collect_activity, collect_cron, collect_inference,
                           collect_kanban, collect_memory, collect_mesh,
                           collect_models, collect_tools)
+import viz.activity as activity
+
+
+def test_default_sources_follow_local_hermes_and_lab_paths():
+    hermes_home = Path.home() / ".hermes"
+    lab_root = Path(__file__).resolve().parents[1]
+    assert Path(activity.STATE_DB) == hermes_home / "state.db"
+    assert Path(activity.MNEMO_DB) == hermes_home / "mnemosyne" / "data" / "mnemosyne.db"
+    assert Path(activity.CRON_DB) == hermes_home / "cron" / "executions.db"
+    assert Path(activity.JOBS_JSON) == hermes_home / "cron" / "jobs.json"
+    assert Path(activity.KANBAN_DB) == hermes_home / "kanban.db"
+    assert Path(activity.HERMES_CONFIG) == hermes_home / "config.yaml"
+    assert Path(activity.RUNS_DIR) == lab_root / "runs"
+    assert Path(activity.CKPT_DIR) == lab_root / "checkpoints"
 
 
 # ---------------------------------------------------------------- fixtures
@@ -104,6 +119,7 @@ def test_inference_collector_missing_file_degrades(tmp_path):
     payload = collect_inference(path=tmp_path / "nope.db")
     assert payload["ok"] is False
     assert payload["error"]
+    assert str(tmp_path / "nope.db") in payload["error"]
     assert payload["events"] == []
 
 
@@ -336,6 +352,40 @@ def test_collect_activity_assembles_map_and_never_raises(tmp_path):
     assert event_nodes and all(n.get("row_key") for n in event_nodes)
     assert any(n["row_key"].startswith("tools:") for n in event_nodes)
     assert any(n["row_key"].startswith("memory:") for n in event_nodes)
+
+
+def test_activity_payload_exposes_counts_not_private_source_text(tmp_path):
+    cron_db, jobs_json = _make_cron_db(tmp_path)
+    runs, ckpts = _make_models_dirs(tmp_path)
+    state_db = _make_state_db(tmp_path)
+    mnemo_db = _make_mnemo_db(tmp_path)
+    kanban_db = _make_kanban_db(tmp_path)
+    private_values = [
+        "PRIVATE_SESSION_TITLE_731", "PRIVATE_MEMORY_TEXT_842",
+        "PRIVATE_TASK_TITLE_953", "PRIVATE_PEER_NAME_164",
+        "PRIVATE_CHECKPOINT_NAME_275",
+    ]
+    with sqlite3.connect(state_db) as con:
+        con.execute("UPDATE sessions SET title=?", (private_values[0],))
+    with sqlite3.connect(mnemo_db) as con:
+        con.execute("UPDATE working_memory SET content=?", (private_values[1],))
+    with sqlite3.connect(kanban_db) as con:
+        con.execute("UPDATE tasks SET title=?", (private_values[2],))
+    (ckpts / "exp1_best.pt").rename(ckpts / (private_values[4] + ".pt"))
+
+    payload = collect_activity(state_path=state_db, mnemo_path=mnemo_db,
+                               cron_path=cron_db, jobs_path=jobs_json,
+                               kanban_path=kanban_db,
+                               peers=[(private_values[3], "http://127.0.0.1:1")],
+                               runs_dir=runs, ckpt_dir=ckpts)
+    serialized = json.dumps(payload)
+    for private_value in private_values:
+        assert private_value not in serialized
+    for stream in ("tools", "memory", "cron", "kanban", "mesh", "models"):
+        assert payload[stream]["ok"] is True
+        assert "events" not in payload[stream]
+    assert payload["tools"]["stats"]["total"] > 0
+    assert payload["memory"]["stats"]["working"] > 0
 
 
 def test_collect_activity_with_all_sources_missing_still_returns(tmp_path):

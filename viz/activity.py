@@ -20,23 +20,17 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-HFM_DB = os.environ.get("HFM_DB", "D:/Projects/hfm/hfm_state.db")
-STATE_DB = os.environ.get(
-    "HERMES_STATE_DB",
-    "C:/Users/shane/AppData/Local/hermes/state.db")
-MNEMO_DB = os.environ.get(
-    "MNEMOSYNE_DB",
-    "C:/Users/shane/AppData/Local/hermes/mnemosyne/data/mnemosyne.db")
-CRON_DB = os.environ.get(
-    "HERMES_CRON_DB",
-    "C:/Users/shane/AppData/Local/hermes/cron/executions.db")
-JOBS_JSON = os.environ.get(
-    "HERMES_JOBS_JSON",
-    "C:/Users/shane/AppData/Local/hermes/cron/jobs.json")
-KANBAN_DB = os.environ.get("HERMES_KANBAN_DB", "C:/Users/shane/AppData/Local/hermes/kanban.db")
-HERMES_CONFIG = os.environ.get("HERMES_CONFIG", "C:/Users/shane/AppData/Local/hermes/config.yaml")
-RUNS_DIR = os.environ.get("LLM_LAB_RUNS", "D:/Projects/llm-lab/runs")
-CKPT_DIR = os.environ.get("LLM_LAB_CHECKPOINTS", "D:/Projects/llm-lab/checkpoints")
+HERMES_HOME = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes")).expanduser()
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+HFM_DB = os.environ.get("HFM_DB", str(HERMES_HOME / "hfm" / "hfm_state.db"))
+STATE_DB = os.environ.get("HERMES_STATE_DB", str(HERMES_HOME / "state.db"))
+MNEMO_DB = os.environ.get("MNEMOSYNE_DB", str(HERMES_HOME / "mnemosyne" / "data" / "mnemosyne.db"))
+CRON_DB = os.environ.get("HERMES_CRON_DB", str(HERMES_HOME / "cron" / "executions.db"))
+JOBS_JSON = os.environ.get("HERMES_JOBS_JSON", str(HERMES_HOME / "cron" / "jobs.json"))
+KANBAN_DB = os.environ.get("HERMES_KANBAN_DB", str(HERMES_HOME / "kanban.db"))
+HERMES_CONFIG = os.environ.get("HERMES_CONFIG", str(HERMES_HOME / "config.yaml"))
+RUNS_DIR = os.environ.get("LLM_LAB_RUNS", str(PROJECT_ROOT / "runs"))
+CKPT_DIR = os.environ.get("LLM_LAB_CHECKPOINTS", str(PROJECT_ROOT / "checkpoints"))
 
 FRESH_WINDOW_S = 60
 POD_LABELS = {"inference": "Inference", "tools": "Tool calls", "memory": "Memory",
@@ -44,7 +38,11 @@ POD_LABELS = {"inference": "Inference", "tools": "Tool calls", "memory": "Memory
 
 
 def _ro(path: str | Path):
-    con = sqlite3.connect(f"file:{Path(path)}?mode=ro", uri=True)
+    # Expand Hermes env refs in configured paths; read-only mode prevents DB writes.
+    resolved = Path(os.path.expandvars(str(path))).expanduser().resolve()
+    if not resolved.is_file():
+        raise FileNotFoundError(f"database not found: {resolved}")
+    con = sqlite3.connect(f"{resolved.as_uri()}?mode=ro", uri=True)
     con.execute("PRAGMA busy_timeout=500")
     return con
 
@@ -408,10 +406,34 @@ def collect_activity(hfm_path: str | Path | None = None,
             streams[name] = job()
         except Exception as exc:
             streams[name] = _degenerate(name, exc)
+    # The activity API is a dashboard, not a source-text export. Keep counts and
+    # health in the panels; redact source values before building the graph.
+    public_streams = {}
+    for name, payload in streams.items():
+        public = dict(payload)
+        public_events = []
+        for event in payload.get("events", []):
+            safe = dict(event)
+            for key in ("content", "preview", "session_title", "profile_name",
+                        "title", "name", "url", "source", "job", "error",
+                        "assignee"):
+                if key in safe:
+                    safe[key] = "[redacted]"
+            if name == "models":
+                safe["id"] = "checkpoint"
+            public_events.append(safe)
+        public["events"] = public_events
+        if name == "models":
+            stats = dict(public.get("stats", {}))
+            stats["newest_run"] = None
+            public["stats"] = stats
+        public_streams[name] = public
     try:
-        graph = _build_map(streams)
+        graph = _build_map(public_streams)
     except Exception as exc:
         graph = {"nodes": [], "links": [], "error": f"{type(exc).__name__}: {exc}"}
-    return {**streams, "map": graph,
+    for payload in public_streams.values():
+        payload.pop("events", None)
+    return {**public_streams, "map": graph,
             "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "panel_error": None}
