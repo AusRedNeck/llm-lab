@@ -462,7 +462,7 @@ class InferenceService:
         return trace
 
     def compare_checkpoints(self, value):
-        """Sequential CPU comparison so the browser never keeps two models resident."""
+        """Sequential CPU comparison of next-token prediction for two checkpoints."""
         if not isinstance(value, dict):
             raise ValueError("comparison request must be a JSON object")
         ids = value.get("checkpoint_ids")
@@ -480,7 +480,7 @@ class InferenceService:
                 resolve_checkpoint(checkpoint_id, self.checkpoint_root)
         with self._state_lock:
             if self._active_generation:
-                raise RuntimeError("wait for the current generation before comparing checkpoints")
+                raise RuntimeError("wait for current generation before comparing checkpoints")
             original_id, original_device = self._checkpoint_id, self._device
             if original_device in ("cuda", "mps"):
                 raise RuntimeError("checkpoint comparison is CPU-only; unload the accelerator model first")
@@ -522,6 +522,150 @@ class InferenceService:
         same_prediction = (same_tokens and summaries[0]["top"][0]["id"] == summaries[1]["top"][0]["id"])
         return {"prompt": prompt, "token_ids_match": same_tokens,
                 "same_top_prediction": same_prediction, "models": summaries}
+
+    def compare_traces(self, value):
+        """Sequential CPU trace comparison of two checkpoints. Returns both traces + diff metrics."""
+        from viz.trace import DEFAULT_MAX_CONTEXT, build_trace
+
+        if not isinstance(value, dict):
+            raise ValueError("trace-diff request must be a JSON object")
+        ids = value.get("checkpoint_ids")
+        if not isinstance(ids, list) or len(ids) != 2 or not all(isinstance(item, str) for item in ids):
+            raise ValueError("checkpoint_ids must contain exactly two catalog IDs")
+        prompt = value.get("prompt", "")
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > MAX_PROMPT_CHARS:
+            raise ValueError(f"prompt must contain 1-{MAX_PROMPT_CHARS} characters")
+        max_context = value.get("max_context", min(DEFAULT_MAX_CONTEXT, 64))
+        if isinstance(max_context, bool) or not isinstance(max_context, int) or not 1 <= max_context <= 128:
+            raise ValueError("max_context must be between 1 and 128")
+
+        # Validate both checkpoints exist in catalog
+        for checkpoint_id in ids:
+            if checkpoint_id in OPEN_WEIGHT_SOURCES:
+                resolve_open_weight(checkpoint_id, self.project_root)
+            else:
+                resolve_checkpoint(checkpoint_id, self.checkpoint_root)
+
+        with self._state_lock:
+            if self._active_generation:
+                raise RuntimeError("wait for current generation before comparing traces")
+            original_id, original_device = self._checkpoint_id, self._device
+            summaries = []
+            try:
+                self.unload()
+                for checkpoint_id in ids:
+                    self.load(checkpoint_id, "cpu")
+                    model, tokenizer, config = self._model, self._tokenizer, self._config
+                    token_ids = _encode_prompt(prompt, tokenizer, config)
+                    if not token_ids:
+                        raise ValueError("prompt produced no tokens")
+                    cap = min(int(config.get("context_length", 512)), 128)
+                    if len(token_ids) > cap:
+                        raise ValueError(f"prompt exceeds context cap ({cap} tokens)")
+                    import torch
+                    x = torch.tensor([token_ids], dtype=torch.long, device="cpu")
+                    labels = [self._decode_ids([tid], tokenizer) for tid in token_ids]
+                    selected = len(token_ids) - 1
+                    with torch.inference_mode():
+                        result = model(input_ids=x, output_attentions=True,
+                                       output_hidden_states=True, use_cache=False, return_dict=True)
+                        captures = {"attentions": result.attentions,
+                                    "hidden_states": result.hidden_states,
+                                    "capture_kind": "open-weights-attention-hidden"}
+                    trace_config = config if isinstance(config, dict) else {}
+                    trace = build_trace(captures, token_ids, labels,
+                                        selected_index=selected, max_context=max_context,
+                                        expected_layers=trace_config.get("num_layers"),
+                                        expected_heads=trace_config.get("num_heads"))
+                    trace["checkpoint_id"] = checkpoint_id
+                    trace["tokenizer"] = trace_config.get("tokenizer")
+                    summaries.append(trace)
+                    self.unload()
+            finally:
+                self.unload()
+                if original_id is not None:
+                    self.load(original_id, original_device)
+
+        # Compute differences
+        if len(summaries) < 2:
+            raise RuntimeError("need two valid traces for comparison")
+        t0, t1 = summaries[0], summaries[1]
+        diffs = self._compute_trace_diff(t0, t1)
+        return {"models": summaries, "diffs": diffs}
+
+    @staticmethod
+    def _compute_trace_diff(t0, t1):
+        """Compute per-layer, per-token diffs between two traces."""
+        layers0 = t0.get("layers", [])
+        layers1 = t1.get("layers", [])
+        n = min(len(layers0), len(layers1))
+        layer_diffs = []
+        for i in range(n):
+            l0 = layers0[i]
+            l1 = layers1[i]
+            hidden0 = (l0.get("hidden_norms") or [])[t0.get("selected_index", 0)] or 0
+            hidden1 = (l1.get("hidden_norms") or [])[t1.get("selected_index", 0)] or 0
+            norm_delta = hidden1 - hidden0
+
+            att0_list = l0.get("attention_by_head") or []
+            att1_list = l1.get("attention_by_head") or []
+            n_heads = min(len(att0_list), len(att1_list))
+
+            head_diffs = []
+            total_att_change = 0
+            total_ent_diff = 0
+            for h in range(n_heads):
+                row0 = att0_list[h] if h < len(att0_list) else []
+                row1 = att1_list[h] if h < len(att1_list) else []
+                conc0 = neuro_entropy_proxy(row0)
+                conc1 = neuro_entropy_proxy(row1)
+                peak0 = max(row0) if row0 else 0
+                peak1 = max(row1) if row1 else 0
+                focus_token_idx = t0.get("selected_index", 0)
+                att_to_focus_0 = row0[focus_token_idx] if focus_token_idx < len(row0) else 0
+                att_to_focus_1 = row1[focus_token_idx] if focus_token_idx < len(row1) else 0
+                att_change = abs(att_to_focus_1 - att_to_focus_0)
+                total_att_change += att_change
+                total_ent_diff += abs(conc1 - conc0)
+                head_diffs.append({
+                    "head": h,
+                    "peak_0": round(peak0, 4),
+                    "peak_1": round(peak1, 4),
+                    "attn_to_focus_0": round(att_to_focus_0, 4),
+                    "attn_to_focus_1": round(att_to_focus_1, 4),
+                    "change": round(att_change, 4),
+                    "concentration_0": round(conc0, 3),
+                    "concentration_1": round(conc1, 3),
+                })
+            avg_att_change = total_att_change / max(n_heads, 1)
+            avg_ent_diff = total_ent_diff / max(n_heads, 1)
+            layer_diffs.append({
+                "layer": i + 1,
+                "hidden_norm_delta": round(norm_delta, 4),
+                "avg_attention_change": round(avg_att_change, 4),
+                "avg_entropy_shift": round(avg_ent_diff, 4),
+                "head_details": head_diffs[:8],  # top 8 heads by change
+            })
+        return {
+            "checkpoint_a": t0.get("checkpoint_id"),
+            "checkpoint_b": t1.get("checkpoint_id"),
+            "focus_token": t0.get("tokens", ["?"])[t0.get("selected_index", 0)],
+            "num_layers_compared": n,
+            "layer_diffs": layer_diffs,
+        }
+
+
+def neuro_entropy_proxy(values):
+    """Standalone entropy helper needed at module level for _compute_trace_diff."""
+    if not values:
+        return 0
+    total = sum(values)
+    if not total:
+        return 0
+    import math
+    h = -sum((p / total) * math.log(p / total) for p in values if p > 0)
+    max_h = math.log(len(values) or 2)
+    return min(1, max(0, h / max_h)) if max_h > 0 else 0
 
     def _decode_ids(self, ids, tokenizer, *, skip_special_tokens=False):
         if tokenizer is not None:

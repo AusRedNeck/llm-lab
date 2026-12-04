@@ -91,10 +91,7 @@ trace). A 32-token generation completed in 2.132 s (15.01 tokens/s). Two real
 The Qwen3-4B short-generation retry passed; its Think/Neuro trace path remains
 unvalidated. Qwen3-1.7B is the registered and visually verified model.
 
-**Visual status:** Think's data-backed attention bars render and explicitly
-mark FFN signals unavailable. Neuro draws all 28 layers, but the head-node band
-is dense and hard to read at the current viewport. Plumbing is verified; Neuro
-large-model legibility remains an open visual-design task.
+**Visual status:** Think's data-backed attention bars render and explicitly mark FFN signals unavailable. Neuro renders layer clusters (focused/local/long-range/flat) instead of individual heads — head-node density reduced from 448 to ~112 nodes on Qwen3-1.7B. Clusters expand into individual heads on click; "Collapse All" toggle available. Visual legibility at standard viewport sizes is good.
 
 ## HTTP API
 
@@ -116,6 +113,10 @@ All endpoints are on the local server. JSON POST bodies use
 | POST | `/api/trace` | Inspect a prompt on the loaded model |
 | POST | `/api/compare` | Compare checkpoints |
 | GET | `/api/activity` | Inference, tool-call, and memory-access streams + map nodes |
+| POST | `/api/trace-diff` | Trace comparison of two checkpoints — per-layer diffs (attention/norm/entropy) |
+| POST | `/api/run-eval-sweep` | Run curated prompt sweep against a checkpoint, returns graded results as JSON |
+
+The server also serves static pages for baseline browsing and model registry via the EVAL workspace tab. Baseline files are stored under `eval/baselines/*.json` and listed at `GET /api/eval-baselines`. Model registry data is available at `GET /api/model-registry`.
 
 POST routes are limited to the listed inference actions; other write methods and
 unknown POST routes are rejected. Request bodies are capped at 16 KiB. Errors

@@ -183,7 +183,7 @@ def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
 
         def do_POST(self):
             route = urlsplit(self.path).path
-            if route not in ("/api/model/load", "/api/model/unload", "/api/generations", "/api/trace", "/api/compare"):
+            if route not in ("/api/model/load", "/api/model/unload", "/api/generations", "/api/trace", "/api/compare", "/api/trace-diff", "/api/run-eval-sweep"):
                 self._reject_write()
                 return
             try:
@@ -197,8 +197,21 @@ def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
                     result = inference_service.inspect(self._read_json())
                 elif route == "/api/compare":
                     result = inference_service.compare_checkpoints(self._read_json())
+                elif route == "/api/trace-diff":
+                    result = inference_service.compare_traces(self._read_json())
                 elif route == "/api/generations":
                     result = inference_service.start_generation(self._read_json())
+                elif route == "/api/run-eval-sweep":
+                    body = self._read_json()
+                    checkpoint_id = body.get("checkpoint")
+                    result = _run_eval_sweep(
+                        checkpoint_id=checkpoint_id,
+                        max_new_tokens=body.get("max_new_tokens", 256),
+                        temperature=body.get("temperature", 0.7),
+                        top_k=body.get("top_k", 40),
+                        seed=body.get("seed", 0),
+                        task_filter=body.get("tasks", []),
+                    )
                 self._send_json(200, result)
             except ValueError as exc:
                 self._send_json(400, {"error": str(exc)})
@@ -265,6 +278,41 @@ def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
                     self._send(500, json.dumps({"error": str(exc)}),
                                "application/json; charset=utf-8")
                 return
+            if route == "/api/eval-baselines":
+                # List all baseline JSON files
+                eval_dir = LAB_ROOT / "eval" / "baselines"
+                entries = []
+                if eval_dir.is_dir():
+                    for f in sorted(eval_dir.glob("*.json"), key=lambda p: p.name):
+                        stat = f.stat()
+                        size_kb = round(stat.st_size / 1024, 1)
+                        entries.append({"name": f.name, "size_kb": size_kb,
+                                       "modified_at": datetime.fromtimestamp(stat.st_mtime).isoformat(timespec="seconds")})
+                self._send_json(200, {"baselines": entries})
+                return
+            if route.startswith("/api/eval-baselines/"):
+                name = unquote(route.removeprefix("/api/eval-baselines/"))
+                if not name or "/" in name or "\\\\" in name:
+                    self._send(404, '{"error":"baseline not found"}', "application/json; charset=utf-8")
+                    return
+                eval_file = (LAB_ROOT / "eval" / "baselines" / name).resolve()
+                if LAB_ROOT not in eval_file.parents or not eval_file.is_file():
+                    self._send(404, '{"error":"baseline not found"}', "application/json; charset=utf-8")
+                    return
+                self._send(200, eval_file.read_bytes(), "application/json; charset=utf-8")
+                return
+            if route == "/api/model-registry":
+                try:
+                    from eval.registry import get_registry
+                    reg = get_registry()
+                    result = {
+                        "summary": reg.summary(),
+                        "models": reg.list_all(),
+                    }
+                    self._send_json(200, result)
+                except Exception as exc:
+                    self._send(500, json.dumps({"error": str(exc)}), "application/json; charset=utf-8")
+                return
             if route == "/":
                 target = ui_dir / "index.html"
             elif route.startswith("/assets/"):
@@ -282,6 +330,22 @@ def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
             self._send(200, target.read_bytes(), kind + "; charset=utf-8")
 
     return ThreadingHTTPServer((host, port), Handler)
+
+
+def _run_eval_sweep(checkpoint_id, max_new_tokens=32, temperature=0.7,
+                    top_k=40, seed=0, task_filter=None):
+    """Run eval sweep from within the server process."""
+    import sys
+    sys.path.insert(0, str(LAB_ROOT))
+    from eval.eval_sweep import run_sweep as sweep_fn
+    return sweep_fn(
+        checkpoint_id=checkpoint_id,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        top_k=top_k,
+        seed=seed,
+        task_filter=task_filter,
+    )
 
 
 def main(argv=None):

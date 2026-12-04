@@ -9,12 +9,14 @@ document.querySelectorAll(".nav").forEach(button => button.addEventListener("cli
   $("think-view").classList.toggle("hidden", viewName !== "think");
   $("activity-view").classList.toggle("hidden", viewName !== "activity");
   $("neuro-view").classList.toggle("hidden", viewName !== "neuro");
+  $("eval-view").classList.toggle("hidden", viewName !== "eval");
   $("crumb-view").textContent = viewName.toUpperCase();
   if(viewName === "neuro") refreshNeuroStatus();
   if(viewName === "think") {
     if(!thinkReady) loadThink();
     else refreshThinkStatus();
   }
+  if(viewName === "eval") loadEvalView();
   if(viewName === "activity") loadActivity();
 }));
 
@@ -197,7 +199,8 @@ async function loadThink() {
     const select=$("checkpoint-select");select.replaceChildren();
     items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=`${item.label||item.id} · ${(item.size_bytes/1048576).toFixed(0)} MB`;select.append(option);});
     const compareA=$("compare-model-a"),compareB=$("compare-model-b");
-    [compareA,compareB].forEach(list=>{list.replaceChildren();items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.label||item.id;list.append(option);});});
+    const traceA=$("trace-model-a"),traceB=$("trace-model-b");
+    [compareA,compareB,traceA,traceB].forEach(list=>{list.replaceChildren();items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.label||item.id;list.append(option);});});
     const own=items.find(item=>item.id.includes("pythia_tokenizer_202609302055_step15136"));
     const upstream=items.find(item=>item.id==="hf:pythia70m-step1000");
     if(own){compareA.value=own.id;select.value=own.id;}
@@ -236,6 +239,97 @@ async function compareCheckpoints() {
   finally{button.textContent="COMPARE MODELS";await refreshThinkStatus();}
 }
 $("compare-checkpoints").addEventListener("click",compareCheckpoints);
+
+/* ---------------- Trace diff comparison ---------------- */
+let traceDiffResult = null;
+async function compareTraces() {
+  const button = $("compare-traces-btn"), output = $("trace-compare-result");
+  button.disabled = true; button.textContent = "COMPARING…"; output.replaceChildren();
+  $("trace-compare-note").classList.remove("error");
+  try {
+    const result = await postJSON("/api/trace-diff", {
+      checkpoint_ids: [$("trace-model-a").value, $("trace-model-b").value],
+      prompt: $("prompt-input").value,
+      max_context: 64
+    });
+    traceDiffResult = result;
+    const diffs = result.diffs;
+    // Summary header
+    const header = document.createElement("p");
+    header.className = "subhead small";
+    header.textContent = `${diffs.checkpoint_a} → ${diffs.checkpoint_b} · focus: "${diffs.focus_token}" · ${diffs.num_layers_compared} layers compared`;
+    output.append(header);
+
+    // Layer-by-layer table
+    const table = document.createElement("table");
+    const head = document.createElement("tr");
+    ["LAYER", "HIDDEN Δ", "AVG ATT Δ", "AVG ENTROPY Δ", "TOP HEAD"].forEach(t => {
+      const th = document.createElement("th"); th.textContent = t; head.append(th);
+    });
+    table.append(head);
+    const body = document.createElement("tbody");
+    diffs.layer_diffs.forEach(ld => {
+      const tr = document.createElement("tr");
+      const sign = v => v >= 0 ? "+" : "";
+      const row = [
+        `L${ld.layer}`,
+        `${sign(ld.hidden_norm_delta)}${ld.hidden_norm_delta.toFixed(3)}`,
+        `${sign(ld.avg_attention_change)}${ld.avg_attention_change.toFixed(4)}`,
+        `${sign(ld.avg_entropy_shift)}${ld.avg_entropy_shift.toFixed(3)}`,
+      ];
+      // Top head by attention change
+      const topHead = ld.head_details.reduce((best, h) =>
+        h.change > (best?.change || 0) ? h : best, null);
+      if(topHead) {
+        const hs = v => v >= 0 ? "+" : "";
+        row.push(`h${topHead.head}: ${hs(topHead.attn_to_focus_1 - topHead.attn_to_focus_0)}${Math.abs(topHead.attn_to_focus_1 - topHead.attn_to_focus_0).toFixed(3)}`);
+      } else {
+        row.push("—");
+      }
+      row.forEach((v, i) => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        if(i >= 1 && v.includes("-")) td.style.color = "#f47b83";
+        if(i >= 1 && !v.includes("-") && v !== "—") td.style.color = "#c5ef70";
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    table.append(body);
+    output.append(table);
+
+    // Per-head detail section
+    const detailHead = document.createElement("div"); detailHead.className = "eyebrow";
+    detailHead.textContent = "HEAD-LEVEL DETAIL (first 8 heads per layer)";
+    output.append(detailHead);
+    const grid = document.createElement("div"); grid.className = "diff-detail-grid";
+    diffs.layer_diffs.slice(0, 6).forEach(ld => {
+      const card = document.createElement("article"); card.className = "diff-card";
+      const title = document.createElement("h3"); title.textContent = `Layer ${ld.layer}`;
+      card.append(title);
+      ld.head_details.forEach(hd => {
+        const line = document.createElement("div"); line.className = "diff-row";
+        const sign = v => v >= 0 ? "+" : "";
+        const delta = hd.attn_to_focus_1 - hd.attn_to_focus_0;
+        const barWidth = Math.min(100, Math.abs(delta) * 200);
+        const dir = delta >= 0 ? "gain" : "loss";
+        line.innerHTML = `<span class="diff-head">h${hd.head}</span>` +
+          `<span class="diff-bar-wrap"><span class="diff-bar diff-${dir}" style="width:${barWidth}%"></span></span>` +
+          `<span class="diff-val">${delta >= 0 ? '+' : ''}${delta.toFixed(3)}</span>`;
+        card.append(line);
+      });
+      grid.append(card);
+    });
+    output.append(grid);
+  } catch(error) {
+    $("trace-compare-note").textContent = error.message;
+    $("trace-compare-note").classList.add("error");
+  } finally {
+    button.textContent = "COMPARE TRACES"; button.disabled = false;
+    await refreshThinkStatus().catch(() => {});
+  }
+}
+$("compare-traces-btn").addEventListener("click", compareTraces);
 
 function postJSON(path, body) {
   return api(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
@@ -675,9 +769,18 @@ $("activity-map").addEventListener("click", ev => {
    orange/red somata, residual stream -> dashed gold synapse. Node sizes scale
    with real trace numbers (hidden norm, attention concentration, FFN RMS).
    Open-weights backends omit FFN internals — those somata render as dashed
-   "not exposed" outlines instead of pretending to a value. */
+   "not exposed" outlines instead of pretending to a value.
+
+   Nov 2026 simplification: heads are classified into clusters by attention
+   pattern (Focused / Local / Long-range / Flat). Each cluster renders as one
+   node sized by cluster count and average peak weight. Clicking a cluster
+   expands it in-place to reveal individual head nodes for that layer. Layers
+   are independently collapsible via the sidebar toggle. */
 const neuroColor = {pod:"#78d9d1", hub:"#8fe388", head:"#ffae68", ffn:"#f47b83", resid:"#e8d17f"};
+const clusterColors = {focused:"#c5ef70", local:"#ffae68", long_range:"#a98be8", flat:"#78d9d1"};
 let neuroTrace = null, neuroState = null, neuroAnim = null, neuroPaused = false, neuroCheckpoint = null;
+let neuroLayersCollapsed = new Set();      // set of layer indices that are collapsed
+let neuroLayerExpanded = new Set();        // set of layer indices whose clusters are expanded
 
 async function refreshNeuroStatus() {
   try {
@@ -713,6 +816,29 @@ function neuroEntropy(values) {
   return Math.min(1, Math.max(0, h / Math.log(values.length || 2)));  // normalized entropy: 0 = flat, 1 = peaked
 }
 
+/* Classify a single attention distribution into pattern clusters.
+   Returns {focused, local, long_range, flat} each an array of head indices. */
+function classifyAttention(row, contextLength) {
+  const maxV = Math.max(...row, 1e-9);
+  const peakIdx = row.reduce((best, v, i) => v > row[best] ? i : best, 0);
+  // Focused: one token gets >35% of total attention mass
+  const total = row.reduce((a,b) => a + b, 0);
+  if(maxV / total > 0.35) return "focused";
+  // Entropy-based: low entropy = peaked (local), high = flat
+  const ent = neuroEntropy(row);
+  // Distance to focus token from peak position
+  const distFromFocus = Math.abs(peakIdx - 0); // relative position in prompt
+  // Local: peaked and peak is within first half of context (the focus token area)
+  if(ent < 0.65 && peakIdx < contextLength * 0.7) return "local";
+  // Long-range: some spread but still has moderate peaks (not flat)
+  if(ent < 0.85) return "long_range";
+  return "flat";
+}
+
+/* Build Neuro graph with head clustering.
+   Heads are classified by attention pattern, grouped into cluster nodes.
+   Each layer shows up to 4 cluster nodes instead of 16+ individual heads.
+   Cluster nodes can be clicked to expand into individual head view for that layer. */
 function buildNeuro(trace, focus) {
   const layers = trace.layers || [];
   if(!layers.length) return null;
@@ -723,6 +849,8 @@ function buildNeuro(trace, focus) {
   const hiddenMax = Math.max(...hiddenAll, 1e-9);
   const gels = layers.map(l => l.ffn_activation_rms ? l.ffn_activation_rms[focus] : null);
   const gelMax = Math.max(...gels.filter(v => v != null), 1e-9);
+  const contextLen = trace.tokens?.length || 0;
+
   layers.forEach((layer, i) => {
     const fx = 0.08 + (layers.length > 1 ? i * 0.84 / (layers.length - 1) : 0.42);
     const pod = {id: "pod" + i, kind: "pod", fx, fy: 0.5, r: 15, label: "L" + (i + 1),
@@ -736,20 +864,85 @@ function buildNeuro(trace, focus) {
                  data: {layer: i + 1, hidden_norm: layer.hidden_norms?.[focus]}};
     nodes.push(hub);
     links.push({source: hub.id, target: pod.id, kind: "synapse"});
+
+    // Head clustering: classify each head's attention pattern
     const heads = layer.attention_by_head || [];
+    const clusters = {focused: [], local: [], long_range: [], flat: []};
     heads.forEach((row, h) => {
-      const angle = -Math.PI / 2 + (heads.length > 1 ? h * 2 * Math.PI / heads.length : 0);
-      const att = row[focus] ?? 0;
-      const conc = neuroEntropy(row);      // 0 flat … 1 peaked
-      const head = {id: "h" + i + "_" + h, kind: "head",
-                    fx: fx + Math.cos(angle) * 0.045, fy: 0.40 + Math.sin(angle) * 0.075,
-                    phase: i * 3 + h,
-                    r: 3.5 + 6 * (Math.max(...row) / attMax),
-                    data: {layer: i + 1, head: h, attention_to_focus: att,
-                           concentration: conc, focus_token: trace.tokens?.[focus]}};
-      nodes.push(head);
-      links.push({source: hub.id, target: head.id, kind: "synapse", weight: conc});
+      const pat = classifyAttention(row, contextLen);
+      clusters[pat].push(h);
     });
+
+    // Create cluster nodes — position them around the hub in quadrants
+    const clusterPositions = [
+      {dx: -0.05, dy: -0.06, label: "FOCUSED"},   // top-left
+      {dx: 0.05, dy: -0.06, label: "LOCAL"},      // top-right
+      {dx: -0.05, dy: 0.06, label: "LONG-RANGE"},  // bottom-left
+      {dx: 0.05, dy: 0.06, label: "FLAT"},         // bottom-right
+    ];
+    const clusterNames = ["focused", "local", "long_range", "flat"];
+
+    clusterNames.forEach((cName, ci) => {
+      const headIndices = clusters[cName];
+      if(!headIndices.length) return; // skip empty clusters
+
+      const pos = clusterPositions[ci];
+      const avgPeak = headIndices.reduce((sum, hIdx) =>
+        sum + Math.max(...heads[hIdx]), 0) / headIndices.length;
+      const avgConc = headIndices.reduce((sum, hIdx) =>
+        sum + neuroEntropy(heads[hIdx]), 0) / headIndices.length;
+      const count = headIndices.length;
+
+      // Cluster node — size reflects how many heads + average strength
+      const clusterNode = {
+        id: "clust_" + i + "_" + cName,
+        kind: "cluster",
+        fx: fx + pos.dx,
+        fy: 0.40 + pos.dy,
+        phase: i * 5 + ci,
+        r: count > 1 ? 5 + Math.min(8, count * 2.5) : 5, // 1 head ≈5px, 4 heads ≈13px max
+        data: {
+          layer: i + 1,
+          clusterType: cName,
+          clusterLabel: pos.label,
+          headCount: count,
+          avgPeakWeight: avgPeak / attMax,
+          avgConcentration: avgConc,
+          focusToken: trace.tokens?.[focus],
+          headIndices: headIndices,
+          color: clusterColors[cName]
+        }
+      };
+      nodes.push(clusterNode);
+      links.push({source: hub.id, target: clusterNode.id, kind: "synapse_cluster", weight: count / heads.length});
+
+      // If this layer's cluster is expanded, create individual head nodes
+      if(neuroLayerExpanded.has(i * 10 + ci)) {
+        headIndices.forEach(hIdx => {
+          const ang = -Math.PI/2 + (headIndices.length > 1 ? hIdx * 2*Math.PI/headIndices.length : 0);
+          const headRow = heads[hIdx];
+          const headNode = {
+            id: "h" + i + "_" + hIdx,
+            kind: "head",
+            fx: fx + pos.dx + Math.cos(ang) * 0.03,
+            fy: 0.40 + pos.dy + Math.sin(ang) * 0.05,
+            phase: i * 3 + hIdx,
+            r: 3 + 5 * (Math.max(...headRow) / attMax),
+            data: {
+              layer: i + 1, head: hIdx,
+              attention_to_focus: headRow[focus] ?? 0,
+              concentration: neuroEntropy(headRow),
+              focus_token: trace.tokens?.[focus],
+              parentCluster: clusterNode.id
+            }
+          };
+          nodes.push(headNode);
+          links.push({source: clusterNode.id, target: headNode.id, kind: "head_expand"});
+        });
+      }
+    });
+
+    // FFN soma
     const ffn = {id: "ffn" + i, kind: "ffn", fx, fy: 0.74, phase: i * 7,
                  r: gels[i] == null ? 7 : 5 + 8 * (gels[i] / gelMax),
                  dashed: gels[i] == null,
@@ -788,22 +981,49 @@ function neuroPaint(st, graph, t) {
     const a = at[l.source], b = at[l.target];
     if(!a || !b) return;
     if(l.kind === "residual") { ctx.setLineDash([6, 6]); ctx.strokeStyle = neuroColor.resid + "66"; ctx.lineWidth = 2; }
+    else if(l.kind === "synapse_cluster") {
+      // Thicker colored links from hub to cluster, weighted by head count
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = (b.data?.color || neuroColor.head) + "44";
+      ctx.lineWidth = 1 + l.weight * 3;
+    }
+    else if(l.kind === "head_expand") {
+      // Thin dashed lines from cluster to individual heads
+      ctx.setLineDash([1, 3]);
+      ctx.strokeStyle = "#a29eb022";
+      ctx.lineWidth = 0.5;
+    }
     else { ctx.setLineDash([3, 5]); ctx.strokeStyle = neuroColor.pod + "30"; ctx.lineWidth = 0.8 + (l.weight || 0) * 1.6; }
     ctx.beginPath(); ctx.moveTo(a._x, a._y); ctx.lineTo(b._x, b._y); ctx.stroke();
     ctx.setLineDash([]);
   });
   graph.nodes.forEach(n => {
-    const color = neuroColor[n.kind];
+    const isCluster = n.kind === "cluster";
+    const color = isCluster ? (n.data?.color || neuroColor.head) : neuroColor[n.kind];
     const sel = st.selected === n, hov = st.hover === n;
     ctx.beginPath(); ctx.arc(n._x, n._y, n.r + (sel ? 3 : 0), 0, Math.PI * 2);
     if(n.kind === "pod") { ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); }
     else if(n.dashed) { ctx.setLineDash([3, 3]); ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]); }
+    else if(isCluster) {
+      // Clusters get a filled circle with ring border — clickable expand targets
+      ctx.fillStyle = color + (hov || sel ? "ee" : "88"); ctx.fill();
+      ctx.strokeStyle = color + "cc"; ctx.lineWidth = 1.5; ctx.stroke();
+    }
     else { ctx.fillStyle = color + (hov || sel ? "ff" : "cc"); ctx.fill(); ctx.strokeStyle = color + "55"; ctx.lineWidth = 1; ctx.stroke(); }
     if(n.kind === "pod" || hov || sel) {
       ctx.fillStyle = hov || sel ? "#efeef5" : "#c9c4d6";
-      ctx.font = n.kind === "pod" ? "600 11px ui-sans-serif" : "10px ui-sans-serif";
+      ctx.font = n.kind === "pod" ? "600 11px ui-sans-serif" : (isCluster ? "700 9px ui-sans-serif" : "10px ui-sans-serif");
       ctx.textAlign = "center";
-      ctx.fillText(n.kind === "pod" ? n.label : String(n.label || n.id), n._x, n._y + n.r + 12);
+      const label = n.kind === "pod" ? n.label
+        : isCluster ? String(n.data?.clusterLabel || n.id).slice(0, 10)
+        : String(n.label || n.id);
+      ctx.fillText(label, n._x, n._y + n.r + 12);
+    }
+    // Show head count badge on clusters
+    if(isCluster && n.data?.headCount > 1 && (hov || sel || n.r > 7)) {
+      ctx.fillStyle = "#0b0e14"; ctx.font = "700 8px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText("×" + n.data.headCount, n._x, n._y + 3);
     }
   });
 }
@@ -820,32 +1040,71 @@ function neuroEventAt(ev) {
   const x = ev.clientX - box.left, y = ev.clientY - box.top;
   let best = null, bestD = 625;   // ~25px capture radius — somata are small, maps are for clicking
   (neuroState.graph?.nodes || []).forEach(n => {
+    const hitR = n.kind === "cluster" ? Math.max((n.r || 6), 10) : (n.r || 4);
     const d = (n._x - x) ** 2 + (n._y - y) ** 2;
-    if(d < Math.max(bestD, (n.r + 6) ** 2)) { bestD = d; best = n; }
+    if(d < Math.max(bestD, (hitR + 6) ** 2)) { bestD = d; best = n; }
   });
   return best;
+}
+
+/* Expand or collapse a cluster node by clicking it.
+   If the cluster is not expanded, expand it (show individual heads).
+   If already expanded, collapse back to aggregate view. */
+function neuroToggleExpand(node) {
+  if(!node || node.kind !== "cluster") return;
+  const key = Number(node.data.layer - 1) * 10 + node.data.clusterType.match(/(focused|local|long_range|flat)/)?.index ?? 0;
+  if(neuroLayerExpanded.has(key)) {
+    neuroLayerExpanded.delete(key);
+  } else {
+    neuroLayerExpanded.add(key);
+  }
+  renderNeuro(neuroTrace);
+  neuroInspectNode(node);
 }
 
 function neuroInspectNode(node) {
   const box = $("neuro-inspector");
   box.replaceChildren();
   const eye = document.createElement("p"); eye.className = "eyebrow";
-  const kindName = {pod: "LAYER POD", hub: "BLOCK HUB", head: "HEAD SOMA", ffn: "FFN SOMA"}[node.kind] || node.kind;
-  eye.textContent = kindName + (node.data?.layer ? " · LAYER " + node.data.layer : "");
-  box.append(eye);
-  const d = node.data || {};
-  const rows = node.kind === "head"
-    ? [["head", d.head], ["attn → focus", d.attention_to_focus?.toFixed(4)], ["concentration", d.concentration?.toFixed(3)], ["focus token", d.focus_token]]
-    : node.kind === "ffn"
-      ? [["ffn activation rms", d.exposed ? d.ffn_activation_rms?.toFixed(4) : "not exposed by this backend"], ["ffn delta ‖·‖", d.ffn_delta?.toFixed(4) ?? "—"]]
-      : [["hidden ‖h‖", d.hidden_norm?.toFixed(4) ?? "—"], ["attention delta", d.attention_delta?.toFixed(4) ?? "—"],
-         ["ffn delta", d.ffn_delta?.toFixed(4) ?? "—"], ["ffn activation rms", d.ffn_activation_rms?.toFixed(4) ?? "—"]];
-  rows.forEach(([k, v]) => {
-    const kv = document.createElement("div"); kv.className = "kv";
-    const key = document.createElement("b"); key.textContent = k;
-    const val = document.createElement("span"); val.textContent = v == null ? "—" : String(v);
-    kv.append(key, val); box.append(kv);
-  });
+  if(node.kind === "cluster") {
+    // Cluster node inspector — shows classification info and expand hint
+    const d = node.data || {};
+    eye.textContent = "HEAD CLUSTER · LAYER " + d.layer + " · " + d.clusterLabel;
+    box.append(eye);
+    const rows = [
+      ["type", d.clusterType],
+      ["heads", d.headCount],
+      ["avg peak → focus", (d.avgPeakWeight * 100).toFixed(1) + "%"],
+      ["concentration", d.avgConcentration?.toFixed(3)],
+      ["focus token", d.focus_token],
+    ];
+    rows.forEach(([k, v]) => {
+      const kv = document.createElement("div"); kv.className = "kv";
+      const key = document.createElement("b"); key.textContent = k;
+      const val = document.createElement("span"); val.textContent = v == null ? "—" : String(v);
+      kv.append(key, val); box.append(kv);
+    });
+    const hint = document.createElement("p"); hint.className = "notice small";
+    hint.textContent = "Click on the map again to expand into individual heads.";
+    box.append(hint);
+  } else {
+    const kindName = {pod: "LAYER POD", hub: "BLOCK HUB", head: "HEAD SOMA", ffn: "FFN SOMA"}[node.kind] || node.kind;
+    eye.textContent = kindName + (node.data?.layer ? " · LAYER " + node.data.layer : "");
+    box.append(eye);
+    const d = node.data || {};
+    const rows = node.kind === "head"
+      ? [["head", d.head], ["attn → focus", d.attention_to_focus?.toFixed(4)], ["concentration", d.concentration?.toFixed(3)], ["focus token", d.focus_token]]
+      : node.kind === "ffn"
+        ? [["ffn activation rms", d.exposed ? d.ffn_activation_rms?.toFixed(4) : "not exposed by this backend"], ["ffn delta ‖·‖", d.ffn_delta?.toFixed(4) ?? "—"]]
+        : [["hidden ‖h‖", d.hidden_norm?.toFixed(4) ?? "—"], ["attention delta", d.attention_delta?.toFixed(4) ?? "—"],
+           ["ffn delta", d.ffn_delta?.toFixed(4) ?? "—"], ["ffn activation rms", d.ffn_activation_rms?.toFixed(4) ?? "—"]];
+    rows.forEach(([k, v]) => {
+      const kv = document.createElement("div"); kv.className = "kv";
+      const key = document.createElement("b"); key.textContent = k;
+      const val = document.createElement("span"); val.textContent = v == null ? "—" : String(v);
+      kv.append(key, val); box.append(kv);
+    });
+  }
 }
 
 function renderNeuro(trace) {
@@ -896,6 +1155,25 @@ $("neuro-pause").addEventListener("click", () => {
   neuroPaused = !neuroPaused;
   $("neuro-pause").textContent = neuroPaused ? "RESUME" : "PAUSE";
 });
+$("neuro-collapse-all").addEventListener("click", () => {
+  if(neuroLayerExpanded.size > 0) {
+    // Toggle: collapse all if any are expanded, expand all otherwise
+    if(neuroLayerExpanded.size >= (neuroState?.graph?.nodes?.length || 999)) {
+      neuroLayerExpanded.clear();
+      $("neuro-collapse-all").textContent = "EXPAND ALL";
+    } else {
+      const layers = neuroTrace?.layers?.length || 0;
+      // Expand every cluster for every layer
+      for(let l = 0; l < layers; l++) {
+        for(let ci = 0; ci < 4; ci++) {
+          neuroLayerExpanded.add(l * 10 + ci);
+        }
+      }
+      $("neuro-collapse-all").textContent = "COLLAPSE ALL";
+    }
+    renderNeuro(neuroTrace);
+  }
+});
 $("neuro-map").addEventListener("mousemove", ev => {
   const node = neuroEventAt(ev);
   if(neuroState) neuroState.hover = node;
@@ -905,7 +1183,189 @@ $("neuro-map").addEventListener("mouseleave", () => { if(neuroState) neuroState.
 $("neuro-map").addEventListener("click", ev => {
   const node = neuroEventAt(ev);
   if(!node) return;
-  if(neuroState) neuroState.selected = node;
-  neuroInspectNode(node);
+  if(node.kind === "cluster") {
+    // Clicking a cluster toggles expansion into individual heads
+    neuroToggleExpand(node);
+  } else {
+    if(neuroState) neuroState.selected = node;
+    neuroInspectNode(node);
+  }
 });
+
+/* ---------------- Eval workspace ──────────────────────────── */
+let evalCheckpoints = [];
+async function loadEvalView() {
+  $("eval-notice").textContent = "Loading checkpoints...";
+  try {
+    // Load checkpoints (same source as Think)
+    const [items, regData] = await Promise.all([
+      api("/api/checkpoints"),
+      api("/api/model-registry"),
+    ]);
+    evalCheckpoints = items;
+    const sel = $("eval-checkpoint");
+    sel.replaceChildren();
+    items.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.label || item.id} · ${(item.size_bytes/1048576).toFixed(0)} MB`;
+      sel.append(opt);
+    });
+    // Show registry
+    renderRegistry(regData.models);
+    // Load baselines list
+    loadBaselinesList();
+    $("eval-notice").textContent = "Ready — select a checkpoint and run a sweep.";
+  } catch(error) {
+    $("eval-notice").textContent = `Eval unavailable: ${error.message}`;
+    $("eval-notice").classList.add("error");
+  }
+}
+
+async function runEvalSweep() {
+  const btn = $("run-eval-btn");
+  btn.disabled = true;
+  btn.textContent = "RUNNING…";
+  $("eval-notice").textContent = "Running prompt sweep — this may take a minute…";
+  $("eval-result-area").replaceChildren();
+  try {
+    const result = await postJSON("/api/run-eval-sweep", {
+      checkpoint: $("eval-checkpoint").value,
+      max_new_tokens: Number($("#eval-max-tokens").value),
+      temperature: Number($("#eval-temp").value),
+      top_k: 40,
+      seed: 0,
+      tasks: [],
+    });
+    displayEvalResult(result);
+    // Refresh baselines list
+    loadBaselinesList();
+  } catch(error) {
+    $("eval-notice").textContent = `Error: ${error.message}`;
+    $("eval-notice").classList.add("error");
+  } finally {
+    btn.textContent = "RUN SWEEP";
+    btn.disabled = false;
+  }
+}
+
+$("#run-eval-btn").addEventListener("click", runEvalSweep);
+
+function displayEvalResult(result) {
+  const area = $("eval-result-area");
+  area.replaceChildren();
+
+  // Summary header card
+  const s = result.summary;
+  const header = document.createElement("div");
+  header.className = "stat-group";
+  header.innerHTML = `<p class="subhead small">${result.checkpoint_id} · ${s.passed}/${s.total} passed (${s.overall_rate*100|0}%)</p>`;
+  area.append(header);
+
+  // Grade breakdown
+  const grid = document.createElement("div");
+  grid.className = "diff-detail-grid";
+  for (const [gtype, counts] of Object.entries(s.by_grade || {})) {
+    const card = document.createElement("article");
+    card.className = "diff-card";
+    const pct = counts.total > 0 ? (counts.passed / counts.total * 100 | 0) : 0;
+    card.innerHTML = `<h3>${gtype}</h3>` +
+      `<div style="display:flex;align-items:center;gap:6px"><span style="flex:1;height:8px;background:#282532;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${pct}%;background:${pct===100?'var(--lime)':pct>50?'var(--orange)':'var(--red)'};border-radius:4px"></span></span><span style="font:11px ui-monospace;color:var(--muted)">${counts.passed}/${counts.total}</span></div>`;
+    grid.append(card);
+  }
+  area.append(grid);
+
+  // Per-prompt table
+  const tbl = document.createElement("table");
+  const thead = document.createElement("tr");
+  ["TASK", "PROMPT", "GRADE", "RESULT"].forEach(t => {
+    const th = document.createElement("th"); th.textContent = t; thead.append(th);
+  });
+  tbl.append(thead);
+  const tbody = document.createElement("tbody");
+  result.results.forEach(r => {
+    const tr = document.createElement("tr");
+    const statusColor = r.grade_passed ? "#c5ef70" : (r.grade_passed === false ? "#f47b83" : "#a29eb0");
+    const statusText = r.grade_passed ? "PASS" : (r.grade_passed === false ? "FAIL" : "?");
+    tr.innerHTML = `<td>${r.task}</td>` +
+      `<td style="max-width:200px;font-size:10px;color:var(--muted)">${(r.prompt||"").slice(0,80)}</td>` +
+      `<td style="color:${statusColor};font-weight:600">${statusText}</td>` +
+      `<td style="font-size:10px;color:var(--muted)">${(r.generated_text||"[empty]").slice(0,100)}</td>`;
+    tbody.append(tr);
+  });
+  tbl.append(tbody);
+  area.append(tbl);
+}
+
+function renderRegistry(models) {
+  const area = $("registry-area");
+  area.replaceChildren();
+  if (!models || !models.length) {
+    area.innerHTML = '<p class="notice">No models registered yet.</p>';
+    return;
+  }
+  models.forEach(m => {
+    const line = document.createElement("div");
+    line.style.cssText = "padding:8px 0;border-bottom:1px solid var(--line);font:11px system-ui;display:flex;justify-content:space-between;align-items:start";
+    const info = document.createElement("div");
+    info.innerHTML = `<b style="color:var(--cyan)">${m.id}</b> <span style="color:var(--muted)">· ${m.label||""}</span>`;
+    const meta = document.createElement("span");
+    meta.style.cssText = "font-size:9px;color:var(--muted);text-align:right";
+    const tags = [m.source, m.status].filter(Boolean).join(" · ");
+    const blCount = m.baselines ? m.baselines.length : 0;
+    meta.innerHTML = tags + (blCount ? ` · ${blCount} baseline${blCount>1?'s':''}` : "");
+    line.append(info, meta);
+    area.append(line);
+  });
+}
+
+async function loadBaselinesList() {
+  const listEl = $("baselines-list");
+  try {
+    const data = await api("/api/eval-baselines");
+    const baselines = data.baselines || [];
+    listEl.replaceChildren();
+    if (!baselines.length) {
+      listEl.innerHTML = '<p class="notice">No baselines yet — run a sweep first.</p>';
+      return;
+    }
+    const tbl = document.createElement("table");
+    const head = document.createElement("tr");
+    ["NAME", "SIZE", "MODIFIED"].forEach(t => {
+      const th = document.createElement("th"); th.textContent = t; head.append(th);
+    });
+    tbl.append(head);
+    const body = document.createElement("tbody");
+    baselines.forEach(b => {
+      const tr = document.createElement("tr");
+      tr.style.cursor = "pointer";
+      tr.innerHTML = `<td style="font-family:ui-monospace;font-size:11px;color:var(--cyan)">${b.name}</td>` +
+        `<td style="font-size:10px">${b.size_kb} KB</td>` +
+        `<td style="font-size:10px">${new Date(b.modified_at).toLocaleString()}</td>`;
+      tr.addEventListener("click", async () => {
+        try {
+          const raw = await api(`/api/eval-baselines/${encodeURIComponent(b.name)}`);
+          const detail = document.createElement("details");
+          detail.style.cssText = "margin:8px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden";
+          const summary = document.createElement("summary");
+          summary.style.cssText = "padding:8px 12px;cursor:pointer;font:11px ui-monospace;color:var(--cyan)";
+          summary.textContent = b.name;
+          detail.append(summary);
+          const pre = document.createElement("pre");
+          pre.style.cssText = "padding:12px;font-size:10px;line-height:1.6;background:#111017;max-height:400px;overflow:auto;white-space:pre-wrap";
+          pre.textContent = JSON.stringify(raw, null, 2).slice(0, 3000) + (JSON.stringify(raw, null, 2).length > 3000 ? "\n\n...(truncated)" : "");
+          detail.append(pre);
+          listEl.prepend(detail);
+        } catch(e) {
+          listEl.innerHTML = `<p class="notice error">Failed to load: ${e.message}</p>`;
+        }
+      });
+      body.append(tr);
+    });
+    tbl.append(body);
+    listEl.append(tbl);
+  } catch(e) {
+    listEl.innerHTML = `<p class="notice">Cannot list baselines: ${e.message}</p>`;
+  }
+}
 
