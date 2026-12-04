@@ -268,14 +268,24 @@ class InferenceService:
                     model_dtype = str(next(self._model.parameters()).dtype)
                 except (AttributeError, StopIteration):
                     model_dtype = self._config.get("dtype") if self._config else None
-            import torch
-            mps_available = (hasattr(torch.backends, "mps")
-                             and torch.backends.mps.is_available())
+            mps_available = False
+            cuda_available = False
             mps_memory = None
-            if self._device == "mps" or mps_available:
-                mps_memory = {"current_allocated_bytes": torch.mps.current_allocated_memory(),
-                              "driver_allocated_bytes": torch.mps.driver_allocated_memory(),
-                              "recommended_max_bytes": torch.mps.recommended_max_memory()}
+            try:
+                import torch as _torch  # pyright: ignore[reportMissingImports]
+                if hasattr(_torch.backends, "mps"):
+                    mps_available = _torch.backends.mps.is_available()
+                cuda_available = _torch.cuda.is_available()
+            except Exception:
+                pass  # torch/numpy import may fail if venv is corrupted
+            if mps_available:
+                try:
+                    import torch as _torch  # pyright: ignore[reportMissingImports]
+                    mps_memory = {"current_allocated_bytes": _torch.mps.current_allocated_memory(),
+                                  "driver_allocated_bytes": _torch.mps.driver_allocated_memory(),
+                                  "recommended_max_bytes": _torch.mps.recommended_max_memory()}
+                except Exception:
+                    pass
             return {"loaded": self._model is not None,
                     "checkpoint_id": self._checkpoint_id, "device": self._device,
                     "dtype": model_dtype, "kind": self._kind, "mps_memory": mps_memory,
@@ -291,8 +301,9 @@ class InferenceService:
         return {key: config[key] for key in keys if key in config}
 
     def devices(self):
-        import torch
         busy = False
+        mps_available = False
+        cuda_available = False
         held_by_visualizer = self._gpu_lock is not None
         if not held_by_visualizer:
             from train.runtime_lock import TrainLockError, acquire_train_lock
@@ -303,9 +314,14 @@ class InferenceService:
                 probe.release()
             except TrainLockError:
                 busy = True
-        mps_available = (hasattr(torch.backends, "mps")
-                         and torch.backends.mps.is_available())
-        return {"cpu_available": True, "cuda_available": torch.cuda.is_available(),
+        try:
+            import torch as _torch  # pyright: ignore[reportMissingImports]
+            if hasattr(_torch.backends, "mps"):
+                mps_available = _torch.backends.mps.is_available()
+            cuda_available = _torch.cuda.is_available()
+        except Exception:
+            pass  # torch/numpy import may fail if venv is corrupted
+        return {"cpu_available": True, "cuda_available": cuda_available,
                 "mps_available": mps_available, "training_busy": busy,
                 "cuda_held_by_visualizer": held_by_visualizer and self._device == "cuda",
                 "mps_held_by_visualizer": held_by_visualizer and self._device == "mps"}
