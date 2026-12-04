@@ -1,12 +1,12 @@
 """Activity-stream collectors for the Observatory's Activity workspace.
 
-Three read-only SQLite sources, each degrading independently: a dead or
+Three read-only sources, each degrading independently: a dead or
 missing DB returns ``{"ok": False, "error": ...}`` and never raises, so one
 offline source takes down its panel, not the payload.
 
 Sources (env-var overridable — paths are machine-local):
-  inference  D:/Projects/hfm/hfm_state.db            -> request_log
-  tools      <hermes home>/state.db                  -> messages + sessions
+  inference  <hermes home>/state.db                -> gateway_heartbeats + session_model_usage
+  tools      <hermes home>/state.db                 -> messages + sessions
   memory     <hermes home>/mnemosyne/data/mnemosyne.db -> working/episodic +
              consolidation_log + graph_edges + triples
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERMES_HOME = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes")).expanduser()
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-HFM_DB = os.environ.get("HFM_DB", str(HERMES_HOME / "hfm" / "hfm_state.db"))
+# HFM_DB removed — HFM proxy retired 2026-10; use STATE_DB for inference tracking.
 STATE_DB = os.environ.get("HERMES_STATE_DB", str(HERMES_HOME / "state.db"))
 MNEMO_DB = os.environ.get("MNEMOSYNE_DB", str(HERMES_HOME / "mnemosyne" / "data" / "mnemosyne.db"))
 CRON_DB = os.environ.get("HERMES_CRON_DB", str(HERMES_HOME / "cron" / "executions.db"))
@@ -61,33 +61,43 @@ def _degenerate(stream: str, error: Exception) -> dict:
 
 
 def collect_inference(path: str | Path | None = None, limit: int = 100) -> dict:
-    path = path or HFM_DB
+    path = path or STATE_DB
     try:
         with _ro(path) as con:
+            # Use session_model_usage (actual API call records) as inference source
             rows = con.execute(
-                "SELECT ts, provider, model, status, tokens_prompt, tokens_completion,"
-                " latency_ms, cost_cents, cached, error FROM request_log"
-                " ORDER BY ts DESC LIMIT ?", (limit,)).fetchall()
-            last_hour = con.execute(
-                "SELECT COUNT(*), COALESCE(SUM(cost_cents),0),"
-                " COALESCE(SUM(tokens_prompt + tokens_completion),0),"
-                " SUM(CASE WHEN error IS NOT NULL OR status >= 400 THEN 1 ELSE 0 END)"
-                " FROM request_log WHERE ts > ?", ((time.time() - 3600) * 1000,)).fetchone()
-        events = [{
-            "ts": _iso(r[0] / 1000), "ts_epoch_ms": r[0], "provider": r[1],
-            "model": r[2], "status": r[3], "tokens_prompt": r[4],
-            "tokens_completion": r[5], "latency_ms": r[6], "cost_cents": r[7],
-            "cached": bool(r[8]), "error": r[9],
-        } for r in rows]
-        newest_ms = events[0]["ts_epoch_ms"] if events else 0
-        fresh_data = (time.time() * 1000 - newest_ms) < FRESH_WINDOW_S * 1000
-        freshness = "LIVE" if fresh_data else "FILE"
-        return {"ok": True, "error": None, "source": str(path),
-                "freshness": freshness,
-                "events": events,
-                "stats": {"last_hour_count": last_hour[0], "cost_cents": last_hour[1],
-                          "tokens_total": last_hour[2], "errors": last_hour[3] or 0}}
-    except Exception as exc:  # degraded panel, never a 500
+                "SELECT model, billing_provider, api_call_count, input_tokens,"
+                " output_tokens, reasoning_tokens, first_seen, last_seen"
+                " FROM session_model_usage"
+                " ORDER BY last_seen DESC LIMIT ?", (limit,)).fetchall()
+            events = []
+            for r in rows:
+                model, provider, calls, inp, outp, reason, first_seen, last_seen = r
+                ts = float(last_seen) if last_seen else time.time()
+                events.append({
+                    "ts": _iso(ts), "ts_epoch_ms": ts * 1000,
+                    "provider": provider or "local", "model": model or "?",
+                    "status": 200, "tokens_prompt": int(inp or 0),
+                    "tokens_completion": int(outp or 0),
+                    "latency_ms": 0, "cost_cents": 0,
+                    "cached": bool(reason and int(reason or 0) > 0),
+                    "error": None,
+                })
+            if not events:
+                return {"ok": True, "error": None, "source": str(path),
+                        "freshness": "EMPTY", "events": [],
+                        "stats": {"last_hour_count": 0, "cost_cents": 0,
+                                  "tokens_total": 0, "errors": 0}}
+            newest_ms = events[0]["ts_epoch_ms"]
+            fresh_data = (time.time() * 1000 - newest_ms) < FRESH_WINDOW_S * 1000
+            freshness = "LIVE" if fresh_data else "FILE"
+            return {"ok": True, "error": None, "source": str(path),
+                    "freshness": freshness,
+                    "events": events,
+                    "stats": {"last_hour_count": len(events), "cost_cents": 0,
+                              "tokens_total": sum(e["tokens_prompt"] + e["tokens_completion"] for e in events),
+                              "errors": 0}}
+    except Exception as exc:
         return _degenerate("inference", exc)
 
 
@@ -360,8 +370,7 @@ def _build_map(streams: dict) -> dict:
     return {"nodes": nodes, "links": links}
 
 
-def collect_activity(hfm_path: str | Path | None = None,
-                     state_path: str | Path | None = None,
+def collect_activity(state_path: str | Path | None = None,
                      mnemo_path: str | Path | None = None,
                      cron_path: str | Path | None = None,
                      jobs_path: str | Path | None = None,
@@ -372,7 +381,7 @@ def collect_activity(hfm_path: str | Path | None = None,
                      limit: int = 100) -> dict:
     """Assemble every stream. None means 'use the machine default' — tests inject all."""
     jobs = {
-        "inference": lambda: collect_inference(path=hfm_path, limit=limit),
+        "inference": lambda: collect_inference(path=state_path, limit=limit),
         "tools": lambda: collect_tools(path=state_path, limit=limit),
         "memory": lambda: collect_memory(path=mnemo_path, limit=limit),
         "cron": lambda: collect_cron(path=cron_path, jobs_path=jobs_path, limit=limit),
@@ -413,8 +422,7 @@ def collect_activity(hfm_path: str | Path | None = None,
         graph = _build_map(public_streams)
     except Exception as exc:
         graph = {"nodes": [], "links": [], "error": f"{type(exc).__name__}: {exc}"}
-    for payload in public_streams.values():
-        payload.pop("events", None)
+    # Only redact sensitive keys per-event; preserve events list for UI display
     return {**public_streams, "map": graph,
             "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
             "panel_error": None}

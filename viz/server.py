@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from viz.activity import STATE_DB, HFM_DB, MNEMO_DB, collect_activity
+from viz.activity import STATE_DB, MNEMO_DB, collect_activity
 from viz.dashboard import LIVE_WINDOW_S, build_arms, load_runs
 
 LAB_ROOT = Path(__file__).resolve().parents[1]
@@ -86,11 +86,10 @@ class ActivityStore:
     ~44ms measured; a 10s TTL keeps the UI's 5s poll cheap.
     """
 
-    def __init__(self, state_db=None, hfm_db=None, mnemo_db=None,
+    def __init__(self, state_db=None, mnemo_db=None,
                  cron_db=None, jobs_json=None, kanban_db=None, peers=None,
                  runs_dir=None, ckpt_dir=None, ttl_s=10):
         self.state_db = state_db or STATE_DB
-        self.hfm_db = hfm_db or HFM_DB
         self.mnemo_db = mnemo_db or MNEMO_DB
         self.cron_db = cron_db
         self.jobs_json = jobs_json
@@ -108,7 +107,7 @@ class ActivityStore:
             now = time.time()
             if self._payload is None or now - self._built_at > self.ttl_s:
                 self._payload = collect_activity(
-                    hfm_path=self.hfm_db, state_path=self.state_db,
+                    state_path=self.state_db,
                     mnemo_path=self.mnemo_db, cron_path=self.cron_db,
                     jobs_path=self.jobs_json, kanban_path=self.kanban_db,
                     peers=self.peers, runs_dir=self.runs_dir,
@@ -135,7 +134,7 @@ def dashboard_summary(payload):
 
 def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
                   experiments_file=None, ui_dir=None, inference_service=None,
-                  state_db=None, hfm_db=None, mnemo_db=None,
+                  state_db=None, mnemo_db=None,
                   cron_db=None, jobs_json=None, kanban_db=None, peers=None,
                   lab_runs=None, lab_ckpt=None):
     """Create, but do not start, a local dashboard server (use port=0 in tests)."""
@@ -143,7 +142,7 @@ def create_server(host="127.0.0.1", port=8787, *, runs_dir=None,
     experiments_file = Path(experiments_file or LAB_ROOT / "experiments.json").resolve()
     ui_dir = Path(ui_dir or Path(__file__).with_name("ui")).resolve()
     store = DashboardStore(runs_dir, experiments_file)
-    activity_store = ActivityStore(state_db=state_db, hfm_db=hfm_db,
+    activity_store = ActivityStore(state_db=state_db,
                                    mnemo_db=mnemo_db, cron_db=cron_db,
                                    jobs_json=jobs_json, kanban_db=kanban_db,
                                    peers=peers, runs_dir=lab_runs,

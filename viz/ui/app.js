@@ -196,17 +196,24 @@ async function loadThink() {
   $("think-notice").textContent="Scanning local checkpoints and device availability…";
   try{
     const [items,devices,state]=await Promise.all([api("/api/checkpoints"),api("/api/devices"),api("/api/model/status")]);
+    // Remove legacy HF-only models from items (they come from data/incoming/ catalog, not local)
+    const locals = items.filter(i => !i.id.startsWith("hf:"));
+    const hf_models = items.filter(i => i.id.startsWith("hf:"));
     const select=$("checkpoint-select");select.replaceChildren();
-    items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=`${item.label||item.id} · ${(item.size_bytes/1048576).toFixed(0)} MB`;select.append(option);});
+    locals.concat(hf_models).forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=`${item.label||item.id} · ${(item.size_bytes/1048576).toFixed(0)} MB`;select.append(option);});
     const compareA=$("compare-model-a"),compareB=$("compare-model-b");
     const traceA=$("trace-model-a"),traceB=$("trace-model-b");
-    [compareA,compareB,traceA,traceB].forEach(list=>{list.replaceChildren();items.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.label||item.id;list.append(option);});});
-    const own=items.find(item=>item.id.includes("pythia_tokenizer_202609302055_step15136"));
-    const upstream=items.find(item=>item.id==="hf:pythia70m-step1000");
-    if(own){compareA.value=own.id;select.value=own.id;}
-    if(upstream)compareB.value=upstream.id;
-    const preferred=own;
-    if(preferred)select.value=preferred.id;
+    [compareA,compareB,traceA,traceB].forEach(list=>{list.replaceChildren();locals.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.label||item.id;list.append(option);});});
+    // Select most recent large local checkpoint as default
+    const preferred=locals.length?locals.reduce((best,i)=>i.size_bytes>best.size_bytes?i:best,locals[0]):null;
+    if(preferred){
+      select.value=preferred.id;
+      compareA.value=preferred.id;
+    } else if(locals.length > 1) {
+      select.value=locals[0].id;
+      compareA.value=locals[0].id;
+      if(locals[1])compareB.value=locals[1].id;
+    }
     const mps=Array.from($("device-select").options).find(o=>o.value==="mps");
     mps.disabled=!devices.mps_available||devices.training_busy;
     mps.textContent=!devices.mps_available?"MPS · unavailable":devices.training_busy?"MPS · training busy":"MPS · available";
@@ -1203,9 +1210,11 @@ async function loadEvalView() {
       api("/api/model-registry"),
     ]);
     evalCheckpoints = items;
+    // Filter HF open-weight out of local selects (use registry for those)
+    const locals = items.filter(i => !i.id.startsWith("hf:"));
     const sel = $("eval-checkpoint");
     sel.replaceChildren();
-    items.forEach(item => {
+    locals.forEach(item => {
       const opt = document.createElement("option");
       opt.value = item.id;
       opt.textContent = `${item.label || item.id} · ${(item.size_bytes/1048576).toFixed(0)} MB`;
