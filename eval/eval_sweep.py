@@ -66,8 +66,8 @@ def encode_prompt(prompt, tokenizer, config):
     return list(tokenizer.encode(prompt))
 
 
-def generate(model, token_ids, ctx, max_new_tokens=32, temperature=0.7, top_k=40, seed=0):
-    """Generate tokens; return generated text and optional trace data."""
+def generate(model, token_ids, ctx, max_new_tokens=32, temperature=0.7, top_k=40, seed=0, tokenizer=None):
+    """Generate tokens; return generated text."""
     import torch
     x = torch.tensor([token_ids], dtype=torch.long, device="cpu")[:, -ctx:]
     generator = torch.Generator(device="cpu").manual_seed(seed)
@@ -91,7 +91,13 @@ def generate(model, token_ids, ctx, max_new_tokens=32, temperature=0.7, top_k=40
             tid = int(nxt.item())
             generated.append(tid)
             x = torch.cat((x, nxt.reshape(1, 1)), dim=1)
-    # Decode
+    # Decode using tokenizer when available, otherwise raw bytes
+    if tokenizer is not None:
+        try:
+            text = tokenizer.decode(generated)
+            return text.strip()
+        except Exception:
+            pass  # fall through to raw bytes
     try:
         text = bytes(int(t) % 256 for t in generated).decode("utf-8", errors="replace")
     except Exception:
@@ -195,7 +201,7 @@ def run_sweep(checkpoint_id, prompts=None, max_new_tokens=32, temperature=0.7,
             if truncated:
                 token_ids = token_ids[-ctx:]
             gen_text = generate(model, token_ids, ctx, max_new_tokens=max_new_tokens,
-                               temperature=temperature, top_k=top_k, seed=seed)
+                               temperature=temperature, top_k=top_k, seed=seed, tokenizer=tokenizer)
         except Exception as exc:
             gen_text = f"[error: {exc}]"
 
