@@ -1247,6 +1247,9 @@ async function runEvalSweep() {
       tasks: [],
     });
     displayEvalResult(result);
+    // Scroll result area into view and clear running notice
+    $("eval-result-area").scrollIntoView({behavior:"smooth", block:"start"});
+    $("eval-notice").textContent = `Done — ${result.summary.passed}/${result.summary.total} passed.`;
     // Refresh baselines list
     loadBaselinesList();
   } catch(error) {
@@ -1263,6 +1266,13 @@ $("#run-eval-btn").addEventListener("click", runEvalSweep);
 function displayEvalResult(result) {
   const area = $("eval-result-area");
   area.replaceChildren();
+
+  // Success notice above results so user knows where to look
+  const notice = document.createElement("p");
+  notice.className = "notice";
+  notice.style.cssText = "margin:8px 0;color:var(--lime)";
+  notice.textContent = `Results below — ${result.checkpoint_id} · ${result.results.length} prompts scored.`;
+  area.append(notice);
 
   // Summary header card
   const s = result.summary;

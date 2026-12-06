@@ -33,11 +33,10 @@ renders dashed "not exposed" outlines, honest absence over fake values.
 - Generation: 32 tokens in 2.1 s (15 t/s); Think/Neuro traces pass structural validation
 - Neuro workspace head-node band dense and hard to read at scale — visual design is the remaining open task
 
-#### Repo state
+#### Repo state (updated 2026-12-06)
 
-- `origin/main` = `dadf7cc` (2026-11-16). 290 tests passed, 5 skipped.
-- Working tree: chunked-pause resume RNG fix for MPS dropout (not committed).
-- No training in flight. Observatory not running on `127.0.0.1:8787`.
+- `origin/main` = `4306e5f`. Observatory fixes landed: `_decode_ids` / `_run_generation` class-method binding restored, eval prompt sweep repaired (4 bugs), regression tests added.
+- No training in flight. Observatory runs on `127.0.0.1:8787` when started via `uv run python -m viz.server`.
 - README AUTO:STATE block stale from 2026-10-10; do not regenerate from incomplete local `runs/` mirror.
 
 ---
@@ -139,7 +138,7 @@ Working but sitting since October. Needs evolution, not rebuilding.
 
 2. ~~**Side-by-side diff view**~~ — **DONE**. `/api/trace-diff` endpoint returns per-layer diffs (attention change, hidden-norm drift, entropy shift). Think workspace has "Compare Traces" panel with layer table + head-level bar visualization.
 
-3. ~~**Structured eval output**~~ — **DONE**. `eval/eval_sweep.py` runs curated prompt sweep (15 prompts across instruction-following/factual/reasoning/coding/coherent), grades via regex+keyword matching, saves timestamped JSON at `eval/baselines/`. Observatory UI has EVAL tab with checkpoint selector, RUN SWEEP button, inline results table, per-grade progress bars, and baseline browser. API endpoints: `POST /api/run-eval-sweep`, `GET /api/eval-baselines`, `GET /api/eval-baselines/<name>`. CLI also: `uv run python -m eval.eval_sweep --checkpoint hf:qwen3-1.7b`.
+3. ~~**Structured eval output**~~ — **DONE, tested 2026-12-06**. `eval/eval_sweep.py` runs curated prompt sweep (prompts across instruction-following/factual/reasoning/coding/coherent), grades via regex+keyword matching, saves timestamped JSON at `eval/baselines/`. Observatory UI has EVAL tab with checkpoint selector, RUN SWEEP button, inline results table, per-grade progress bars, and baseline browser. API endpoints: `POST /api/run-eval-sweep`, `GET /api/eval-baselines`, `GET /api/eval-baselines/<name>`. CLI also: `uv run python -m eval.eval_sweep --checkpoint hf:qwen3-1.7b`. Repaired Dec 6 after discovering 4 bugs (grade interface mismatch, re import shadow, model().logits vs Tensor, svc.load_open_weight_model missing). Local checkpoints run end-to-end; HF open-weight loads work too. Generation decoding is raw bytes for BPE tokenizers — quality issue, not blocker.
 
 4. ~~**Model registry**~~ — **DONE**. `eval/registry.py` provides programmatic model tracking (provenance, lineage, evaluation scores). `eval/discover_models.py` auto-registers known HF models. Registry exposes `GET /api/model-registry` with summary + full model list shown in EVAL tab's "MODEL REGISTRY" panel. Supports `register()`, `add_finetune_from()`, `add_eval_score()`, `lineage()` queries.
 
