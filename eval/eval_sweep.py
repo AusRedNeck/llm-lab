@@ -27,15 +27,14 @@ from eval.prompts import PROMPTS, group_by_task
 
 def load_model_and_tokenizer(checkpoint_id):
     """Load model via the observatory's inference service (same path as web UI)."""
-    from viz.inference_service import InferenceService, OPEN_WEIGHT_SOURCES
+    from viz.inference_service import OPEN_WEIGHT_SOURCES
 
-    svc = InferenceService()
     # Resolve and load
     is_hf = checkpoint_id in OPEN_WEIGHT_SOURCES
     if is_hf:
-        from viz.inference_service import resolve_open_weight
+        from viz.inference_service import resolve_open_weight, load_open_weight_model
         folder = resolve_open_weight(checkpoint_id)
-        model, config, tokenizer = svc.load_open_weight_model(folder, "cpu")
+        model, config, tokenizer = load_open_weight_model(folder, "cpu")
     else:
         from viz.inference_service import resolve_checkpoint
         path = resolve_checkpoint(checkpoint_id)
@@ -75,7 +74,10 @@ def generate(model, token_ids, ctx, max_new_tokens=32, temperature=0.7, top_k=40
     generated = []
     with torch.no_grad():
         for _ in range(max_new_tokens):
-            logits = model(x[:, -ctx:]).logits[0, -1].float()
+            out = model(x[:, -ctx:])
+            # Handle both native transformer (returns Tensor) and HF models (returns namedtuple with .logits)
+            logits = out.logits if hasattr(out, "logits") else out
+            logits = logits[0, -1].float()
             if temperature > 0:
                 scores = logits / temperature
                 k = top_k
@@ -133,7 +135,6 @@ def grade(result, prompt_def):
         if found:
             return {"passed": True, "method": "reasoning_keyword", "detail": f"found answer reference: {', '.join(found)}"}
         # Check numeric presence for math-like questions
-        import re
         nums = re.findall(r'\d+', output)
         return {"passed": False, "method": "reasoning_keyword", "detail": f"no expected keywords; numbers found: {nums}"}
 
@@ -200,7 +201,7 @@ def run_sweep(checkpoint_id, prompts=None, max_new_tokens=32, temperature=0.7,
 
         latency = round((time.time() - t_start) * 1000)
 
-        grade_result = grade(gen_text, prompt_def)
+        grade_result = grade({"text": gen_text}, prompt_def)
         if grade_result["passed"]:
             passed += 1
         elif grade_result["passed"] is False:
