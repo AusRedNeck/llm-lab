@@ -670,19 +670,6 @@ class InferenceService:
             "layer_diffs": layer_diffs,
         }
 
-
-def neuro_entropy_proxy(values):
-    """Standalone entropy helper needed at module level for _compute_trace_diff."""
-    if not values:
-        return 0
-    total = sum(values)
-    if not total:
-        return 0
-    import math
-    h = -sum((p / total) * math.log(p / total) for p in values if p > 0)
-    max_h = math.log(len(values) or 2)
-    return min(1, max(0, h / max_h)) if max_h > 0 else 0
-
     def _decode_ids(self, ids, tokenizer, *, skip_special_tokens=False):
         if tokenizer is not None:
             try:
@@ -756,3 +743,16 @@ def neuro_entropy_proxy(values):
             with self._state_lock:
                 if self._active_generation == task_id:
                     self._active_generation = None
+
+
+def neuro_entropy_proxy(values):
+    """Standalone entropy helper needed at module level for _compute_trace_diff."""
+    if not values:
+        return 0
+    total = sum(values)
+    if not total:
+        return 0
+    import math
+    h = -sum((p / total) * math.log(p / total) for p in values if p > 0)
+    max_h = math.log(len(values) or 2)
+    return min(1, max(0, h / max_h)) if max_h > 0 else 0

@@ -10,6 +10,10 @@ button,select{font:inherit;color:inherit}button{cursor:pointer}.app-shell{displa
 /* Trace diff results */
 .diff-results .subhead{color:var(--muted);margin:12px 0 8px}.diff-results table{width:100%;border-collapse:collapse;margin:8px 0}.diff-results th,.diff-results td{border:1px solid var(--line);padding:7px 10px;text-align:left;font:11px ui-monospace,monospace}.diff-results th{background:#1a1925;color:var(--muted);letter-spacing:.06em}.diff-results tbody tr:hover{background:#211f2b}.diff-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}.diff-card{border:1px solid var(--line);background:#15141d;border-radius:8px;padding:10px}.diff-card h3{margin:0 0 6px;font:11px ui-monospace,monospace;color:var(--cyan)}.diff-row{display:flex;align-items:center;gap:6px;padding:3px 0;font:10px ui-monospace,monospace;border-bottom:1px solid #302d3c33}.diff-head{width:32px;color:var(--muted);flex-shrink:0}.diff-bar-wrap{flex:1;height:8px;background:#282532;border-radius:4px;overflow:hidden}.diff-bar{height:100%;border-radius:4px}.diff-gain{background:var(--lime)}.diff-loss{background:var(--red)}.diff-val{width:56px;text-align:right;flex-shrink:0}
 
+/* Eval summary header */
+.stat-group{padding:12px 14px;border:1px solid var(--line);background:#15141d;border-radius:9px;margin-bottom:8px;font-size:12px}
+.stat-group p.subhead small{color:var(--muted)}
+
 /* Activity workspace */
 .activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .activity-grid .panel{padding:15px}
