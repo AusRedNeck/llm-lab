@@ -34,7 +34,9 @@ def load_model_and_tokenizer(checkpoint_id):
     if is_hf:
         from viz.inference_service import resolve_open_weight, load_open_weight_model
         folder = resolve_open_weight(checkpoint_id)
-        model, config, tokenizer = load_open_weight_model(folder, "cpu")
+        import torch
+        _device = "mps" if torch.backends.mps.is_available() else "cpu"
+        model, config, tokenizer = load_open_weight_model(folder, _device)
     else:
         from viz.inference_service import resolve_checkpoint
         path = resolve_checkpoint(checkpoint_id)
@@ -69,8 +71,9 @@ def encode_prompt(prompt, tokenizer, config):
 def generate(model, token_ids, ctx, max_new_tokens=32, temperature=0.7, top_k=40, seed=0, tokenizer=None):
     """Generate tokens; return generated text."""
     import torch
-    x = torch.tensor([token_ids], dtype=torch.long, device="cpu")[:, -ctx:]
-    generator = torch.Generator(device="cpu").manual_seed(seed)
+    _device = next(model.parameters()).device
+    x = torch.tensor([token_ids], dtype=torch.long, device=_device)[:, -ctx:]
+    generator = torch.Generator(device=_device).manual_seed(seed)
     generated = []
     with torch.no_grad():
         for _ in range(max_new_tokens):

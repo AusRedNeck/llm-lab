@@ -1,8 +1,19 @@
 # llm-lab Roadmap
 
-## Status update (2026-11-29) — read first
+## Status update (2026-12-12) — read first
 
-### Pivot: open-weights exploration + viz layer iteration
+### Pivot: open-weights exploration + racing finetune
+
+(Previously updated 2026-11-29; this refreshes evaluation results and adds racing finetune plan.)
+
+#### Eval sweep complete — Qwen3-1.7B baseline (Dec 12)
+
+Prompt-sweep ran 17 prompts via MPS. **14/17 passed (82%), 0 failed, 3 ambiguous.**
+FORMAT constraints are the only gap — factual/reasoning/coding/coherent all at 100%.
+Full data: `eval/baselines/hf:qwen3-1.7b_20261212_190741.json`.
+
+Next confirmed direction: domain-specific instruction-tuning on racing/sim-racing content
+to improve both format control and domain capability simultaneously.
 
 Training our own models toward Pythia parity burned ~8 months, consumed weeks
 of GPU time, and taught real lessons — but the result (ours-70M ≈ pythia-70M
@@ -18,7 +29,7 @@ and finetune jobs, not self-training arms.
 
 | Model | Params (approx.) | Dtype | MPS verified? | Notes |
 |-------|------------------|-------|---------------|-------|
-| Qwen3-1.7B | ~1.7B | BF16 | Yes — load 3.8 s, gen 15 t/s, Think/Neuro trace validated (2×26-token traces) | Registered checkpoint, default observatory model |
+| Qwen3-1.7B | ~1.7B | BF16 | Yes — load 3.8 s, gen 15 t/s, Think/Neuro trace validated (2×26-token traces), eval sweep 14/17 (82%) | Registered checkpoint, default observatory model, MPS eval verified (`eval_sweep.py` uses `device="mps"`) |
 | Qwen3-4B | ~4B | BF16 | Load/gen 8 tokens under relaxed pressure; swap 0 MiB growth (was +6.5 GiB earlier) | Not yet traced or generated beyond 8 tokens; Think/Neuro unvalidated |
 
 Both from HuggingFace `Qwen/`, Apache-2.0. Config loaded via `hf:` prefix in the
@@ -89,11 +100,71 @@ No infrastructure exists yet. Plan before building.
 
 ### Concrete next step
 
-Score Qwen3-1.7B through a curated prompt sweep (20-30 prompts across task types),
-capture generations + traces, save to `eval/open_weights/qwen3_1.7b_baseline/`.
-Compare qualitatively against our own models' behavior at similar scale — the
-pythia-70M run proved we can observe *how* small models fail, now see how a real
-small model fails.
+**DONE 2026-12-12.** Full sweep of Qwen3-1.7B ran via MPS (`eval_sweep.py`).
+Results in `eval/baselines/hf:qwen3-1.7b_20261212_190741.json`.
+
+| Grade type | Result | Interpretation |
+|------------|--------|----------------|
+| FACTUAL | 4/4 (100%) | Strong knowledge recall |
+| REASONING | 4/4 (100%) | Basic arithmetic, logic chains, date ordering work |
+| CODING | 3/3 (100%) | Function defs, list comps, string reverse pass |
+| COHERENT | 2/2 (100%) | Micro-fiction, analogy generate coherent text |
+| FORMAT | 1/4 (25%) | **The weak spot** — can list things but won't obey strict constraints |
+
+FORMAT failures are instruction-following problems, not capability gaps:
+- `single_word`: Model answers correctly ("Blue.") then spams follow-up sentences 5+ times
+- `repeat_n`: Outputs correct 3x "hello" then dumps Arabic text + meta-commentary  
+- `poem`: Writes a decent haiku then continues "You're on a roll..."
+- `format_list`: PASSED — it CAN structure output; constraint adherence is the issue
+
+**Next step confirmed:** domain-specific instruction-tuning (racing/sim racing) to improve
+both format control AND domain capability simultaneously. See Racing Finetune section below.
+
+### Racing Finetune Plan
+
+Source material exists but has no structured pipeline yet.
+
+#### Available data
+
+| Asset | Path | Size | Format | Status |
+|-------|------|------|--------|--------|
+| Racing mega-corpus | `data/incoming/racing_mega_corpus_bpe8k.pt` | 10 MB, ~2.6M BPE tokens | int32 token array | Tokenized, verified on disk |
+| Q&A generation script | `scripts/generate_qa.py` | — | Python | Produces Alpaca-format JSONL |
+| Curated QA pairs | (in-script) | 15 pairs | Python list | Braking, setup, driving technique, weather, race craft, mental game, track-specific |
+| Question templates | (in-script) | 10 categories, ~50 templates | Python dict | Covers tire/brake/setup/driving/racecraft/telemetry/mental/weather/track |
+
+Expected output from running `generate_qa.py`: template-extracted pairs + 15 curated pairs,
+total likely 100-500 pairs depending on corpus size at `data/racing_finetune/racing_corpus_consolidated.txt`.
+
+Note: the expected corpus path (`data/racing_finetune/...`) doesn't exist yet — needs to be
+placed or generated before `generate_qa.py` can run its template mode.
+
+#### Pipeline plan
+
+No finetune infrastructure exists. Build in this order:
+
+1. **Dataset creation** — Run `generate_qa.py` with a real corpus → produce `racing_qa.jsonl`
+   (Alpaca format: `{instruction, input, output}`). Augment with additional high-signal sources.
+2. **LoRA adapter training** — Use `peft` library (HuggingFace), target rank 8–16, alpha 16–32.
+   Train on MPS only (no CUDA available). Small dataset means short runs; monitor for overfit.
+3. **Merge & eval** — Apply adapter as merge or as lora-only evaluation, verify base capability
+   wasn't destroyed (catastrophic forgetting check), measure racing-specific improvement.
+4. **Registry integration** — Register finetuned checkpoint under `hf:` prefix in observatory.
+   Compare traces, generations side-by-side with base via `/api/trace-diff` and EVAL tab.
+
+#### Constraints
+
+- **MPS only** — no CUDA, 24 GB unified memory
+- **Small dataset expected** — 100-500 pairs from existing source; may need augmentation
+- **Short fine-tune runs** — small dataset = quick iterations, but risk of overfitting fast
+- **BF16 dtype** — match Qwen3-1.7B's native precision; avoid fp16 NaN issues from prior experience
+
+#### What counts as done
+
+- [ ] `generate_qa.py` produces output file with ≥100 Q&A pairs
+- [ ] LoRA adapter trains for ≥1 epoch without OOM or NaN
+- [ ] Merged checkpoint loads and generates coherent racing content
+- [ ] Base capability preserved (re-run eval sweep, FORMAT score unchanged or improved)
 
 ---
 
