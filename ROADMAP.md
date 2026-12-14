@@ -164,7 +164,7 @@ No finetune infrastructure exists. Build in this order:
 
 - [x] `generate_qa.py` produces output file with ≥100 Q&A pairs (162 achieved)
 - [x] LoRA adapter trains for ≥1 epoch without OOM or NaN (82 steps, loss 4.1→2.8 in 50s on MPS)
-- [ ] Merged checkpoint loads and generates coherent racing content ← CURRENT (generates domain text but also leaks raw corpus HTML; needs dataset augmentation + longer training)
+- [ ] Merged checkpoint loads and generates coherent racing content ← AUGMENTATION NEEDED (template pairs have specific questions but mixed answer quality; corpus keyword matching grabs tangential content. Next: use LLM-generated pairs on cleaned snippets or expand curated set)
 - [ ] Base capability preserved (re-run eval sweep, FORMAT score unchanged or improved) ← NEXT STEP after improving generation quality
 
 ---
