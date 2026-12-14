@@ -1,0 +1,812 @@
+[
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "I had a game, that for the life of me I cant remember that was a simple game of racing endlessly through poles in black and white"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "At the time the best games were in the arcades where we were running pole position, stunt car driver and some of those early 16 bit and vector graphics games"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "It wasnt til the early 90s when I finally got a PC and started running such classics as Bill Elliots Nascar and Papyrus Nascar 1"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ill just say that for the most part today games are simulations with less fidelity in the simulation and a bigger emphasis on easy of entry and fun for more people"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "This means that as well as being able to drive the car, there are aspects of the car that you can tweak to make the car handle more to your liking"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "As long as the car model is based on physics, change settings will have a similar effect no matter the game"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "I fervently hope that you find some useful bits and pieces here and that it will give you an insight into how sims work and make your racing hobby more fun"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The larger the radius, the more speed can be carried through the corner"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "When discussing the racing line and the fastest way around the track you can move the clipping point or apex to improve lap times"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Backing the corner up means that you roll out of the throttle earlier which will let the car set better and allow you to drive through and out of the corner"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "The balance of a particular setup will likely change through a fuel run, based on tire wear and weight change as fuel burns off"
+  },
+  {
+    "instruction": "How does weight transfer affect the car?",
+    "input": "",
+    "output": "You might need to start a car off a little tighter or looser than you might like due to how the balance will change over the course of the run"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Excessive bump steer increases tire wear and makes the vehicle more difficult to handle on rough roads"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "While coil binding results in faster lap times, it makes the cars more sensitive to dirty air coming off cars in front"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Its not always the case, but ideally you want your setup to have the tires last an entire run"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Pushed over the limit in a corner a neutral car will be in a 4 wheel drift"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "For instance if our race car is over-steering into the corner you may reduce that by reducing the rake, by lowering the rear ride height in relation to the front"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ride height is the distance from the ground to the next lowest bit of the car that will grind away and create sparks"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The main difference between a game and a simulation is how much of reality is being modeled in the computer program"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Generally a driver will get all the braking done before turn in so that all the tires grip can be used to corner the car"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "Trail braking or having the foot trailing the brake pedal (coming off) as the car is turned will help the car pivot or turn in"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "McGee offers an example of how wedge works in relation to a piece of furniture"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "\"If you take a table on a level floor and shorten the right-front and the left-rear legs 1/4-inch, the other two legs will carry more weight"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "If you then adjust those two legs by adding a 1/8-inch shim underneath them, that table will rock less,\" said McGee"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Drivers let the crew chiefs know how the car is handling and what might need to be done to make it better"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "When you screw down on that left-rear spring, it puts pressure on it and tightens up the car in the gas"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "For example, if a driver calls in complaining that the car is tight getting into the corners, the following steps are how the crew would actually loosen the car up during a pit stop"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "As the right rear tire guy is bolting on the tire, the tire carrier sticks the wedge wrench into the jack bolt located on the top side of the rear window and makes a half or full turn (clockwise) which will loosen the car up"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "With this adjustment the driver should be able to get into the corners better, which in turn allows him to get on the gas sooner in the corners and turn faster lap times"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Go up > if you want to be tighter (mainly on entry and through the middle)\nGo down < if you want to be looser (mainly on entry and though the middle)\nGoing up on the RR Perch lowers the ride heights of all 4 corners but its more dramatic on the RR"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "\"Lefty loosey, Righty Tighty\"  ie using the left arrow to decrease the number makes the car looser, right arrow to increase the number and tighten it up"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "Stiffer springs make for more responsive handling with softer springs helping with grip"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Bump refers to the strut being compressed and is what happens when a car going over a bump"
+  },
+  {
+    "instruction": "What's the key to race craft?",
+    "input": "",
+    "output": "A softer bump setting will cause the shock to compress slower and also absorb more of the shock before it is passed to the rest of the cars chassis"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Rebound refers to the strut try to return to its normal position where a stiffer setting will slow down that reaction time, requiring more effort to lengthen the shock absorber"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The latest thinking is to run more camber on the front left than required to get even temps"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "I aim for a little higher temps on the inside of the track, so outside of left rear and inside of right rear"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "If the temp spread is higher than 10 Ill stand the tire up to try and even out the temps"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "More caster helps with turning the car at the expense of rear grip"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "While a little is good, more is not always better"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Excessive toe in/ out will greatly affect tire wear"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "More rake (bigger difference between rear and front ride height) = looser car, Less rake = more under steer"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "A high nose, will lower the rear wing and may allow for a reduced wing angle and a higher top speed while sacrificing a little handling"
+  },
+  {
+    "instruction": "What's the key to race craft?",
+    "input": "",
+    "output": "Its a matter of balancing speed with drafting, you need a car that is fast alone and while in the pack as the majority of the tracks featured on the IndyCar schedule have drafting to a greater or lesser extent"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ride height is more determined by rake\n see below"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Tire acts a spring, with softer tires generally offering increased grip"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "I have some further thoughts on tire temps with regards to camber etc\n more to come after further testing"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "A dial between the two controls how much pressure goes to each"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "When I leave the pits or at race start, Ill set it to -1 to add a little push to the car for the first lap while the tires are cold"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Its a brave soul who will click it more than once at a time"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "By exchange tape for cooling, the car gets an increase in front downforce which helps  everywhere on the track"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "OK so the New Tire Model (NTM) preview has been released and will be across all cars in the August 2011 iRacing release"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "ie if you are too hot into a corner and cranking on the wheel to get the thing turned the front tires are trying to slow and turn the car and if you are going too fast that will lead to an understeer condition and most likely a fast heating of the tires as they are over worked"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Interesting results that show that what I was feeling in the car is being reflected in the tire wear"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Typically speaking you should only change one thing at a time so that you know how that change affects the car and in general thats what I do"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "I just happened to have a setup Id started tweaking and those are the changes between the Texas Advanced and that one when I started"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "Tweaked setup results\nLF    22                  26"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "1 for the best and were pushing 32 by the end of the run of 10 laps"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The car tended to oversteer more over the run getting progressively looser while still be hard to get into the corner"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ill increase the RR track bar a click and then work with the bump/ rebound as per the cheat sheet to try and dial in a better behaviour"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "I hope this gives a bit of understanding on how I go about setups and if you have any questions please let me know"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The traction circle is an effective way of visualizing how the car is working"
+  },
+  {
+    "instruction": "How does weight transfer affect the car?",
+    "input": "",
+    "output": "The more its doing one of these things, the less grip is available to do any of the others"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The Racing Line\nHow to get around the track"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The sections will be corners leading on to the straights, with the most important corner being the one that leads onto the longest straight"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The more speed you carry out of a corner, the faster you will go down the straight and the most time to be gained is on the longest straight"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "There are more options for just riding and taking care of your stuff waiting for an opportunity to present itself"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Road racing tends to be more stretched out and as a driver you spend more time thinking about the track and how to get the most out of the car, than seeing what the folks around you are doing"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Strategies tend to be more around tire life, and trying to leapfrog cars on the track through pit stops as there tends to be a narrower racing line and over taking can be more of a risk"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "To get the best out of a team you need to have a common language"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Once you can articulate to the team what the car is doing and to what degree, the team can come up with options on how to make it better"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "How it changes over time and what effect changing your driving style has on car performance"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Can often be reduced by increasing front roll resistance even though doing so will increase lateral load transfer"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Often a function of excessive corner entry and mid-phase understeer followed by throttle application with understeer steerng lock which causes the driving thrust on the inside rear wheel to accentuate the understeer"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "If the condition persists, increase the rear anti-squat and reduce the front shock rebound forces"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ive heard of this one, but have not run into it unless something was broken"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Insufficient rear suspension travel\nDead rear shock\nToo much rear bump rubber\nToo much throttle applied after drivers confidence level has been increased by car taking a set\nSudden change in outside rear tire camber"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Car will not put power down on corner exit, excessive wheelspin"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Car contacts race track a lot\nFloating ride with excessive vertical chassis movement\nSloppy response\nCar is slow to take its set  may take more than one"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Car will be very sudden in turning response and will have little feel\nWill tend to slide or skate rather than taking a set\nMay dart over one wheel or diagonal bumps"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "At the rear will cause power oversteer in one direction only and at the front will cause initial understeer in one direction only"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "At the front this will show up as reduced braking capability and at the rear as reduced acceleration capability"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Depending on the race track and the geographic location of the tire measuring point inside tire temperature should be 10F to 25F hotter than outside"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Outside of tire will be hot and wearing"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "This should never be and is almost always caused at the rear by running too much static positive camber in an effort to prevent excessive negative under the influence of the wing at high speed"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Will cause corner exit oversteer and reduced tractive capacity"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "At the front it is usually caused by excessive chassis roll or by insufficient roll camber compensation in the suspension linkage and will cause understeer after the car has pointed into corner"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "In this case the tendency will be toward too much load transfer at the rear, which will cause oversteer"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Crutch is to increase front ride and roll rsisitance and to raise front roll center"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Fix would be t increase front track width"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The problem is theyre also a lot slower than folks are generally running in the series"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "This guide is an attempt to outline how to adjust the car and what makes a fast setup"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "Stiffer springs make for more responsive handling with softer springs helping with grip"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "What they have that we dont is telemetry showing where the tires are losing traction"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Anti Roll Bars\nThe front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "A stiffer front ARB will help when changing direction and initial turn in"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Camber\nThe latest thinking is to run more camber on the front left than required to get even temps"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "More caster helps with turning the car at the expense of rear grip"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Toe In/ Out\nToe In    helps with straight line stability\nToe out  helps with initial turn in\nWhile a little is good, more is not always better"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Excessive toe in/ out will greatly affect tire wear"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "I aim for a little higher temps on the inside of the track, so outside of left rear and inside of right rear"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "If the temp spread is higher than 10 Ill stand the tire up to try and even out the temps"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Ride height is more determined by rake\n see below"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "More rake (bigger difference between rear and front ride height) = looser car, Less rake = more under steer"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "A high nose, will lower the rear wing and may allow for a reduced wing angle and a higher top speed while sacrificing a little handling"
+  },
+  {
+    "instruction": "What's the key to race craft?",
+    "input": "",
+    "output": "Its a matter of balancing speed with drafting, you need a car that is fast alone and while in the pack as the majority of the tracks featured on the IndyCar schedule have drafting to a greater or lesser extent"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Tire pressures\nTire acts a spring, with softer tires generally offering increased grip"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "I have some further thoughts on tire temps with regards to camber etc\n more to come after further testing"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "While on short ovals such as Milwaukee you will use brake to help rotate the car, a rearward brake bias will make life difficult when coming into the pits"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "When I leave the pits or at race start, Ill set it to -1 to add a little push to the car for the first lap while the tires are cold"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Its a brave soul who will click it more than once at a time"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The rake tends to increase as the fuel burns off which leads to more over-steer through the run"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "I tend to increase the weight jacker by 1 click every 6  10 laps depending on how much the car is pushing on corner exit"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "These are basic, general guidelines on how to tune different issues with dampers"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "There are other items to tune that can also help with your optimal set- up in different areas"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Every track will be a series of compromises in different areas to get the fastest vehicle set-up for the racing conditions, remember weather and the time of day can also be variables"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "Stiffer springs make for more responsive handling with softer springs helping with grip"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "What they have that we dont is telemetry showing where the tires are losing traction"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "We dont get a front roll center adjustment on the iRacing version of the FG01, however working with all the front geometry to get a good feel is important"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "The front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "A stiffer front ARB will help when changing direction and initial turn in"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "More caster helps with turning the car at the expense of rear grip"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Silverstone was a good example here as a lot of caster helped the car through the slow corners while letting me run a lower rear Watts linkage that gave better high speed grip at the rear for the fast right hand corners"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "At Road Atlanta, there are more medium speed corners that could use more rear roll center/ higher Watts Linkage, so I reduced the caster so maintain balance through the turns"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "Toe In    helps with straight-line stability\nToe out  helps with initial turn in\nWhile a little is good, more is not always better"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Excessive toe in/ out will greatly affect tire wear"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "0 although I have seen much more camber used on setups"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "More camber on the rear will help get the car through the corners however it can lead to increased tire wear, reduced straight line grip and reduced stopping distances with the rears locking up easier due to reduced grip"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": ", much lower than this causes the splitter to hit the ground under heavy braking"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "higher than rear to help the car turn"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Higher ride heights will generate more body roll"
+  },
+  {
+    "instruction": "How does weight transfer affect the car?",
+    "input": "",
+    "output": "Generally a little more right side weight to counter balance the torque going through the drive train"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "More rake (bigger difference between rear and front ride height) = looser car, Less rake = more understeer"
+  },
+  {
+    "instruction": "How should I think about car setup?",
+    "input": "",
+    "output": "Due to the heavy nature of the car and the relatively soft rear springs used, rake will increase as fuel burns off"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "This means that the Falcon tends to get looser through the run, especially when combined with rear tire wear"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "Tire acts a spring, with softer tires generally offering increased grip"
+  },
+  {
+    "instruction": "How do I approach corners effectively?",
+    "input": "",
+    "output": "A track with a lot of straights, compared to corners will see the outer edges cooling between corners even though the corner grip is correct"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things"
+  },
+  {
+    "instruction": "What's important about braking technique?",
+    "input": "",
+    "output": "Something to also take into consideration is that as fuel burns off the rear of the car will have less stopping power and its a good idea to creep the bias forward as the race progresses"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "The rake tends to increase as the fuel burns off which leads to more over steer through the run"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "This can be countered by lowering the rear ARB as the race goes on"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "I tend to lower the rear ARB by 1 click every 6 laps or so depending on how bad the rear tires are being abused"
+  },
+  {
+    "instruction": "What should I know about tire pressures?",
+    "input": "",
+    "output": "The front ARB also can be stiffened as the run goes although I tend to start it at 5 and lowered it to 4 as the front tires lose their initial grip"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Rear:\n                                       Fuel Fill To:______\n                                    Cross Weight:______\n                                 Rear End Ratio:______\n                                        Track Bar Height:______\nUseful Stuff\nHow to find help"
+  },
+  {
+    "instruction": "What should I know about racing technique?",
+    "input": "",
+    "output": "Create Chapter 3 the same way and then include a note in the eBook template telling a user how to create subsequent chapters for their book"
+  },
+  {
+    "instruction": "What is trail braking?",
+    "input": "",
+    "output": "Trail braking is a technique where you keep some brake pressure applied as you turn into a corner, gradually releasing the brake as you approach the apex. This keeps weight on the front tires, giving you more grip for the initial turn-in. Think of it as 'trailing' the brake into the corner rather than releasing it completely before turning."
+  },
+  {
+    "instruction": "How do I fix understeer?",
+    "input": "",
+    "output": "Understeer is when the car pushes wide and won't turn. To fix it: 1) Increase front tire pressure slightly, 2) Soften the front anti-roll bar or stiffen the rear, 3) Lower front ride height or raise rear, 4) Increase front downforce if available, 5) Check your brake bias — too far forward can cause entry understeer. But first, check your driving: are you turning in too early or carrying too much speed?"
+  },
+  {
+    "instruction": "How do I fix oversteer?",
+    "input": "",
+    "output": "Oversteer is when the rear steps out. To fix it: 1) Stiffen the front anti-roll bar or soften the rear, 2) Increase rear tire pressure slightly, 3) Raise front ride height or lower rear, 4) Increase rear downforce, 5) Check brake bias — too far rear can cause snap oversteer on entry. In the moment, catch it with smooth countersteer and a slight lift — don't slam the brakes."
+  },
+  {
+    "instruction": "What is the racing line?",
+    "input": "",
+    "output": "The racing line is the fastest path through a corner. It typically goes: outside on approach, clip the apex (inside), and exit wide. The key is to make the corner as straight as possible — this lets you carry more speed. The geometric apex isn't always the fastest; a late apex lets you get on the throttle earlier for better exit speed."
+  },
+  {
+    "instruction": "What brake bias should I use?",
+    "input": "",
+    "output": "Brake bias determines how braking force is split between front and rear. A typical starting point is 55-58% front. More front bias = more stable under braking but less rotation. More rear bias = more rotation but risk of rear lockup. Start conservative (more front) and move it rearward as you get comfortable. In the wet, move bias slightly forward to avoid rear lockup."
+  },
+  {
+    "instruction": "How do I improve my lap times?",
+    "input": "",
+    "output": "The biggest time gains come from: 1) Consistency — a clean lap is faster than a fast lap with mistakes. 2) Braking — brake later and harder, then trail brake into the corner. 3) Exit speed — prioritize getting on the throttle early. The exit of one corner is the entry to the next straight. 4) Vision — look further ahead. 5) Smoothness — every sudden input upsets the car's balance."
+  },
+  {
+    "instruction": "What is threshold braking?",
+    "input": "",
+    "output": "Threshold braking is braking at the maximum grip of the tires without locking up. You apply brake pressure up to the point just before the wheels lock, then modulate. The goal is to use 100% of available grip. Modern ABS in real cars does this automatically, but in sims without ABS you need to feel for the lockup point and stay right at the edge."
+  },
+  {
+    "instruction": "How does weight transfer work?",
+    "input": "",
+    "output": "Weight transfer is how the car's weight shifts during acceleration, braking, and cornering. Braking shifts weight forward (more front grip, less rear). Acceleration shifts weight backward (more rear grip, less front). Cornering shifts weight to the outside. Understanding this is key: you're managing grip by controlling where the weight goes. Smooth inputs = smooth weight transfer = more total grip."
+  },
+  {
+    "instruction": "How do I race in the rain?",
+    "input": "",
+    "output": "Rain racing tips: 1) Smooth inputs become even more critical — every jerk upsets the car more on low grip. 2) Brake earlier and more gently. 3) Stay off the painted lines and curbs — they're like ice when wet. 4) Follow the rubbered-in line when it's wet, but when it's drying, the offline line has more grip (the rubber is slippery when wet). 5) Tire pressures should be slightly lower. 6) Be patient — lap times will be much slower."
+  },
+  {
+    "instruction": "How do I manage tire wear?",
+    "input": "",
+    "output": "Tire wear management: 1) Smooth driving preserves tires — sliding = wear. 2) Avoid locking brakes and wheelspin. 3) In endurance races, you may need to drive at 95% to make tires last. 4) Higher tire pressures run cooler but may lose grip. 5) Watch your temps — if they spike, back off for a lap to let them cool. 6) The last 10 laps on worn tires is where races are won or lost."
+  },
+  {
+    "instruction": "How do I set up a car for qualifying vs race?",
+    "input": "",
+    "output": "Qualifying setup: softer front springs, higher rear ride height for more rotation, lower tire pressures for maximum grip, aggressive camber for cornering grip. Race setup: stiffer springs for consistency, slightly higher pressures to manage heat over long runs, more conservative camber to spread tire wear. The key difference: qualifying is one lap, race is about consistency over many laps."
+  },
+  {
+    "instruction": "What is the difference between oversteer and understeer?",
+    "input": "",
+    "output": "Understeer: the front tires lose grip first and the car pushes wide — you turn the wheel but the car goes straight. Oversteer: the rear tires lose grip first and the back of the car slides out — the car turns more than you asked. Understeer is generally safer (the car goes where it's pointed) but oversteer can be faster if you can control it with throttle and steering."
+  },
+  {
+    "instruction": "How do I improve my consistency?",
+    "input": "",
+    "output": "Consistency comes from: 1) Reference points — pick braking, turn-in, apex, and exit markers for every corner. 2) Same approach every lap — don't try to be fast, try to be repeatable. 3) Vision — look at your reference points, not the car ahead. 4) Smooth inputs — consistent inputs produce consistent laps. 5) Mental discipline — drive the track, not the delta. The fastest drivers are consistent first, fast second."
+  },
+  {
+    "instruction": "How do I set up for a street circuit?",
+    "input": "",
+    "output": "Street circuit setup: stiffer suspension to handle bumps and curbs, higher ride height to avoid bottoming out, more compliance in the dampers (slower rebound), slightly higher tire pressures to handle the rough surface. Driving-wise: braking zones are shorter, walls punish mistakes, and grip changes lap to lap as rubber goes down. Be aggressive on curbs but respect the walls."
+  }
+]

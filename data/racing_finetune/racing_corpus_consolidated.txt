@@ -1,0 +1,1186 @@
+Busta Wrench
+
+
+Guide to Sim Racing & Setup
+
+
+
+www.bustawrench.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Shane Lowry
+Bardigi, LLC
+
+
+CHAPTER ONE
+Vehicle Dynamics-Whats It All About?
+CHAPTER TWO
+The Racing Tire
+CHAPTER THREE
+Weight, Mass Load and Load Transfer
+CHAPTER FOUR
+Suspension Geometry
+CHAPTER FIVE
+Steering Geometry and Self Steering
+Effects
+CHAPTER SIX
+Rates and Rate Control-Springs
+and Anti-Roll Bars
+CHAPTER SEVEN
+The Shock Absorber
+CHAPTER EIGHT
+External Aerodynamics
+CHAPTER NINE
+Cooling and Internal Aerodynamics
+CHAPTER TEN
+The Brakes
+CHAPTER ELEVEN
+Understeer, Oversteer, Stability and Response
+CHAPTER TWELVE
+Tuning the Engine
+CHAPTER THIRTEEN
+The Drive Line
+CHAPTER FOURTEEN
+The Peculiar Case of the Large Sedan
+CHAPTER FIFTEEN
+Racing in the Rain
+CHAPTER SIXTEEN
+Putting It All Together
+CHAPTER SEVENTEEN
+Everything Else
+
+
+Introduction
+What is this whole Sim Racing thing anyhow?
+
+Ive loved motor racing as long as I can remember. I grew up around dirt tracks in Australia as my dad had a blast racing Formula 500 cars back in the day.
+
+This love of racing meant I have tried most of the racing games over the years and have had a great amount of fun with them.
+
+My first gaming console was the venerable Atari 2600. I had a game, that for the life of me I cant remember that was a simple game of racing endlessly through poles in black and white. If you got to the end there was a trophy. I did manage to get to the end once and there is a really really old photo around somewhere at my parents house to prove it.
+
+At the time the best games were in the arcades where we were running pole position, stunt car driver and some of those early 16 bit and vector graphics games.
+
+It wasnt til the early 90s when I finally got a PC and started running such classics as Bill Elliots Nascar and Papyrus Nascar 1.
+
+Enter the 2000s and PC power and games started to outpace the arcades to the point where today you can have a full motion platform in your house, running multiple monitors giving a full view of the front of the car.
+
+My sim of choice these days is iRacing and while not the cheapest of the games I find it to be a lot of fun, excellent training and a great community.
+
+Dictionary.com defines the following terms as:
+
+Simulator (sim from now on) - is a machine for simulating  certain environmental and other conditions for purposes of training or experimentation: ie a flight simulator.
+
+Simulation - imitation or enactment, as of something anticipated or in testing. Or   the construction of a mathematical model for some process, situation, etc, in order to estimate its characteristics or solve problems about it probabilistically in terms of the model
+
+Im not going to go into the whole debate about games vs. simulators, as for me I came from games as that was all there was and have gravitated towards realism as Ive gone along.
+
+I still play games and have a few consoles still lying around the house that get time. Ill just say that for the most part today games are simulations with less fidelity in the simulation and a bigger emphasis on easy of entry and fun for more people.
+
+Now that seems to be a good compromise.
+
+OK so for the purposes of this book, a sim is a computer program used to simulate as closely as possible a racing environment. This means that as well as being able to drive the car, there are aspects of the car that you can tweak to make the car handle more to your liking.
+
+Busta Wrench is my crew chief alter ego that helps me set up my cars and with some luck, helps me get through races in one piece.
+
+While a lot of the specifics herein are related to iRacing, the fundamentals are the same for all sims and most games. As long as the car model is based on physics, change settings will have a similar effect no matter the game.
+
+I fervently hope that you find some useful bits and pieces here and that it will give you an insight into how sims work and make your racing hobby more fun.
+
+Terminology
+Finding a common language
+
+Apex
+
+The apex is the point of a corner on the inside of the track that allows the driver to make the largest radius. The larger the radius, the more speed can be carried through the corner. When discussing the racing line and the fastest way around the track you can move the clipping point or apex to improve lap times. You may hear the terms late / early apex. A late apex moves the clipping point further around the corner while an early apex has the clipping point sooner than a traditional apex.
+Backing up the corner
+
+Race drivers tend to want to go fast all the time. Backing the corner up means that you roll out of the throttle earlier which will let the car set better and allow you to drive through and out of the corner.
+Balance
+
+Balance refers to the relationship between front and rear grip in the car. The balance of a particular setup will likely change through a fuel run, based on tire wear and weight change as fuel burns off.
+
+One of the key things to be mindful of as you work on the car setup is car balance. You might need to start a car off a little tighter or looser than you might like due to how the balance will change over the course of the run.
+Bump Steer
+
+Bump Steer is the term for the tendency of the wheel of a car to steer as it moves upwards. It is typically measured in degrees of steer per meter of upwards motion or degrees per foot.
+
+On modern cars the front of the tire moves outwards as the suspension is raised, a process known as the front wheels "toeing out". This gives roll understeer. The rear suspension is usually set up to minimize bump steer, where possible.
+
+A typical value is two degrees per meter, or perhaps more, for the front wheels.
+
+Excessive bump steer increases tire wear and makes the vehicle more difficult to handle on rough roads.
+
+Solid axles generally have zero bump steer, but still have roll steer, in most cases. That is, if the wheels move upwards by the same amount, they tend not to steer.
+
+Chatter
+
+Chatter refers to having a tire pattering, or rapidly bouncing through a corner. A tire that is chattering has reduced grip and it can usually also be felt through the steering wheel.
+
+Common causes are high tire pressures and / or too stiff damping.
+
+Coil Bind
+
+Usually found in NASCAR racing a coil bind setup has very soft springs at the front with stiff sprints in the rear of the car. This controls the pitch or rake of the chassis allowing the car to run with the front splitter close to the ground, maximizing down force.
+
+This setup substitutes aero down force for mechanical grip that would come from stiffer front springs and tires.
+
+The speed generated at the end of the straight pushes the nose of the car down to the coil binds to almost solid and the car is riding on the bump stops. This keep the nose of the car and the splitter low, creating aero down force and grip through the corner.
+
+While coil binding results in faster lap times, it makes the cars more sensitive to dirty air coming off cars in front. This is seen where the cars in clean air tend to be a lot faster than those closing.
+
+Fuel Run
+
+The fuel run also just called a run, is the period between fueling. Generally you would like the tires to last as long as it takes to burn all the fuel in the tank. Its not always the case, but ideally you want your setup to have the tires last an entire run.
+Live Axle
+
+A live axle, sometimes called a solid axle, is a type of beam axle suspension system that uses the driveshafts that transmit power to the wheels to connect the wheels laterally so that they move together as a unit.
+
+A live axle consists of a central differential in a single housing that also contains the driveshafts that connect the differential to the driven wheels. The differential is connected to the engine via a swinging drive shaft and a universal joint. The complete assembly may typically be suspended with leaf springs, coil springs or air bags.
+
+In small trucks solid front axles have generally been replaced by independent front suspension.
+
+Some live axles use trailing arms, semi-trailing arms, Panhard rod or Watts linkage to control the vertical and lateral movements of the axle. Others, particularly older vehicles, use Hotchkiss drive, in which the leaf springs provide axle location as well as suspension
+
+Loose/ Over Steer
+
+Loose means that the rear of the car breaks traction before the front. In general Oval racers describe the condition as loose, while road racers often refer to over steer.
+
+A car that is a little loose can also be described as free.
+
+Neutral
+
+A car that is neither loose, nor tight is considered neutral. Pushed over the limit in a corner a neutral car will be in a 4 wheel drift.
+
+
+Racing Line
+
+The racing line is generally the fastest way around any race track. On road courses this is typically apexing each corner to maximize the radius (hence speed) of each corner to then maximize the speed of the straights.
+
+The racing line on an Oval can be wider, depending on the track and car conditions. Its quite possible to have a different line be faster on older tires than a line that was being run earlier in the run.
+
+Rake
+
+Rake is commonly the rear ride height in relation to the front ride height. This is a relative measurement rather than absolute. For instance if our race car is over-steering into the corner you may reduce that by reducing the rake, by lowering the rear ride height in relation to the front.
+Riding
+
+Sitting in the pack, taking care of your equipment.
+
+Ride Height
+
+Ride height is the distance from the ground to the next lowest bit of the car that will grind away and create sparks.
+
+Depending on the car you may have measurements for front and rear or all four corners.
+
+It is used to determine the amount of rake in the car.
+
+Simulator
+
+There are a number of simulations, but for our purposes its any computer model of a car. The main difference between a game and a simulation is how much of reality is being modeled in the computer program.
+
+Tight/ Under Steer
+
+Tight means that the front of the car is breaking traction before the rear. Generally oval racers describe the condition as tight, or the car having a push, while road racers refer to it as under steer.  Severe under steer can also be referred to as plowing.
+
+Trail Braking
+
+Trail braking refers to the art of carrying braking the car into the corner. Generally a driver will get all the braking done before turn in so that all the tires grip can be used to corner the car. Trail braking or having the foot trailing the brake pedal (coming off) as the car is turned will help the car pivot or turn in.
+
+Wedge
+
+"Wedge is a term that racers have used for years to refer to the amount of weight between the right-front and left-rear wheels," said McGee. "Another slang term for wedge is cross-sway or diagonal. The total weight between the right-front and left-rear tires of the cars is usually a smaller percentage than the carrier between the right-rear and left-front tires. Thats what we call running a car de-wedged.
+
+Theres usually about 45-48 percent of the total weight between the right-front and left-rear tires," says McGee.
+
+Simply put, wedge adjustments make the car turn into the corners either looser or tighter.
+
+McGee offers an example of how wedge works in relation to a piece of furniture. "If you take a table on a level floor and shorten the right-front and the left-rear legs 1/4-inch, the other two legs will carry more weight. If you then adjust those two legs by adding a 1/8-inch shim underneath them, that table will rock less," said McGee.
+
+Drivers let the crew chiefs know how the car is handling and what might need to be done to make it better. Oftentimes the solution is a quick wedge adjustment.
+"If the driver says that the car is loose in the gas exiting the corner, well put the wedge wrench in a jack bolt in the left-rear window. When you screw down on that left-rear spring, it puts pressure on it and tightens up the car in the gas. If the car is too tight, we go to the right side of the car with the wedge wrench and make the adjustment there. The wedge adjustment changes the load that the springs carry," said McGee.
+
+Wedge adjustments are usually made in half and full turn increments during pit stops. For example, if a driver calls in complaining that the car is tight getting into the corners, the following steps are how the crew would actually loosen the car up during a pit stop. The right-side tire carrier usually makes the actual adjustment after he has given the tire changer the tire. As the right rear tire guy is bolting on the tire, the tire carrier sticks the wedge wrench into the jack bolt located on the top side of the rear window and makes a half or full turn (clockwise) which will loosen the car up. With this adjustment the driver should be able to get into the corners better, which in turn allows him to get on the gas sooner in the corners and turn faster lap times.
+
+Just one turn of a wedge wrench can help a driver go from chasing his car all over the track to charging to the front of the pack.
+
+What exactly does wedge do?
+
+Wedge (RR Spring Perch Offset) works to loosen or tighten the vehicle.
+Go up > if you want to be tighter (mainly on entry and through the middle)
+Go down < if you want to be looser (mainly on entry and though the middle)
+Going up on the RR Perch lowers the ride heights of all 4 corners but its more dramatic on the RR.
+Going down on the RR Perch does the exact opposite of directly above.
+The quick and dirty way to remember this in the car is the same as bolts.
+"Lefty loosey, Righty Tighty"  ie using the left arrow to decrease the number makes the car looser, right arrow to increase the number and tighten it up.
+
+
+
+
+
+
+Car Parts
+What are they and what can they help us do?
+
+Front Springs
+
+As well as helping to set the ride height and rake, springs help with mitigating body roll along with the shocks and ARBs. Stiffer springs make for more responsive handling with softer springs helping with grip.
+
+Shock Absorbers/ Dampers
+
+While called shock absorber, struts or just shocks. They are really dampers that work in two directions, bump or compression and rebound.
+
+Bump refers to the strut being compressed and is what happens when a car going over a bump. A softer bump setting will cause the shock to compress slower and also absorb more of the shock before it is passed to the rest of the cars chassis.
+
+Rebound refers to the strut try to return to its normal position where a stiffer setting will slow down that reaction time, requiring more effort to lengthen the shock absorber.
+
+A lot of fine-tuning is done with the bump and rebound of the shocks on the circuit and teams spend a lot of time with it.
+
+I have some base bump and rebound settings that feel pretty good. Ill work on the track, turning laps and looking for things that can be helped.
+
+Anti Roll Bars
+
+The front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns. Depending on the car, the ARBs may be adjustable in the cockpit.
+
+Its a simple thing, but you wont be able to adjust the ARBs if you dont have one on the car. Most of the setups allow you to not run a rear ARB for instance.
+
+A stiffer front ARB will help when changing direction and initial turn in.
+
+Camber
+
+The latest thinking is to run more camber on the front left than required to get even temps. This helps drag the car into the corner and helps with general handing. I try to keep right front temps within 10 degrees across the tire with the inside being a little hotter than the outside.
+
+Rear cambers help the car turn in conjunction with the amount of rear steer dialed into the setup. I aim for a little higher temps on the inside of the track, so outside of left rear and inside of right rear. If the temp spread is higher than 10 Ill stand the tire up to try and even out the temps.
+
+
+Caster
+
+Caster effects the twisting of the chassis as the wheel is turned. Caster rotates the front geometry as the wheel is turned. More caster helps with turning the car at the expense of rear grip.
+
+Toe In/ Out
+
+Toe In    helps with straight line stability
+Toe out  helps with initial turn in
+
+While a little is good, more is not always better. Excessive toe in/ out will greatly affect tire wear.
+
+Rake
+
+Rake is the difference in ride heights front relative to rear. More rake (bigger difference between rear and front ride height) = looser car, Less rake = more under steer. The key is trying to balance the car and be able to control balance during the fuel burn by using the front and rear anti-roll bars in conjunction with the weight-jacker.
+
+There a couple of schools of thought on oval rake settings. A high nose, will lower the rear wing and may allow for a reduced wing angle and a higher top speed while sacrificing a little handling.
+Its a matter of balancing speed with drafting, you need a car that is fast alone and while in the pack as the majority of the tracks featured on the IndyCar schedule have drafting to a greater or lesser extent.
+
+Rear Springs
+
+Arb  limit body roll
+Tries to torque the bar when turning
+
+
+Ride Height
+
+As low as you can get it, without dragging too much. Ride height is more determined by rake
+ see below.
+
+
+Tire pressures
+
+Tire acts a spring, with softer tires generally offering increased grip. The aim is to have somewhat even tire temperatures across the tires.
+
+I have some further thoughts on tire temps with regards to camber etc
+ more to come after further testing.
+
+Brake Bias
+
+A racecar typically has two master brake cylinders. One controls the front brakes and the other the rear. A dial between the two controls how much pressure goes to each.
+
+This allows the driver to change the balance of the brakes. If the front tires are locking up too easily, you can move the balance to the rear somewhat to help.
+
+Locking up the rears usually leads to a quick swapping of ends and the air being filled with expletives.
+
+While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things.
+
+Weight Jacker
+
+The weight-jacker is a setting somewhat akin to wedge on a stock car. The main difference is that the driver can adjust weight-jacker while on the track. There are even rumors of some drivers adjusting weight-jacker in between corners to get the most out of a lap.
+
+Increasing weight-jacker makes the car looser. The weight-jacker goes from -15 to 15. Bear in mind that the setup keeps the last weight-jacker settings and can cause a setup to fail tech in the garage.
+
+I try to get the car setup to where its a smidge free with the weight-jacker set to 0. When I leave the pits or at race start, Ill set it to -1 to add a little push to the car for the first lap while the tires are cold.
+
+Important to note that just 1 click of weight-jacker can have drastic effects on the amount of over/ understeer in the car. Its a brave soul who will click it more than once at a time.
+Tape
+
+Usually found on oval cars such as NASCAR, using tape on the nose of the car can act somewhat as a wing by increasing the amount of bodywork hit by air on the front of the car. This is at the expense of air going through the grill and cooling the engine and brake components.
+
+By exchange tape for cooling, the car gets an increase in front downforce which helps  everywhere on the track.
+
+
+
+
+
+
+How do we test?
+
+While we could go into the setup of the car, change a bunch of items go out on the track, push really hard and bin it the second lap out, go back into the garage and change a bunch more things and do the same, its not really going to help you get a handle on what the car is doing and how the changes are affecting the handling.
+
+It will also get you frustrated and thinking that its all a bit too hard.
+
+OK so the New Tire Model (NTM) preview has been released and will be across all cars in the August 2011 iRacing release.
+
+Its about time that we tackle how the new tire works and how to get the best out of the car.
+
+Things have changed significantly for the better and there is a lot that can be done.
+Lap times drop off over the run, tires get hot and greasy and its easy to abuse them.
+OK, so what do tires do for us? (Yes this is a traction circle discussion)
+
+The tires are responsible for acceleration, braking, and turning the car. While its doing one of these, the effectiveness of the tire doing something else is reduced and there is only so much traction budget. ie if you are too hot into a corner and cranking on the wheel to get the thing turned the front tires are trying to slow and turn the car and if you are going too fast that will lead to an understeer condition and most likely a fast heating of the tires as they are over worked.
+
+Im going to run through a tire test/ setup session with the Nationwide COT car at Texas, which is the next intermediate oval on the 2011 Season 2 schedule.
+First off we take the default Advanced setup and run 10 laps to get a base line.
+
+
+LF 	22.0   	100 	100 	100
+RF 	47.0  	100 	100 	100
+LR 	27.0  	100 	100 	100
+RR 	47.0 	100 	100 	100
+
+The car didnt feel good to me out of the box but I ran 10 laps as consistently as I could. At the beginning of the run the car was pushy/ loose. After backing up the corners a couple of laps I was having to brush the brakes on entry to get any sort of forward bight and get the car into the corner, but it didnt feel too bad center off.
+
+
+
+
+Tire Starting		Finished	Wear			Temps
+Pressure	  Pressure
+LF      	22.0                  	26.3		88% 90% 97%   200 179 149
+RF     	47.0                   58.3		76% 79% 82%   245 229 216
+LR     	27.0                   32.7		93% 93% 95%   198 188 177
+RR     	47.0                  	56.7		89% 88% 90%   211 206 202
+
+Interesting results that show that what I was feeling in the car is being reflected in the tire wear. The push into the corner is over using the cornering power and causing the tire to both heat up and wear faster than the rear. It also looks like the camber maybe off as there is little to no wear on the outer part of the tire.
+
+Rather than change the cambers at this stage I want to make the car handle a little better and see what that does to the tire wear.
+
+I look up my trusty cheat sheet to see what changes I can make to make the car better into the corner and well go try again.
+
+So we lower the front ARB (2.250 -> 2.125) and added 2 clicks of RR Trackbar (8750 -> 9.250) to help with loosening the car up into and through the corner. To help with feel of the car in the corner I dropped the RR Spring a click to 1150lbs/in
+
+Typically speaking you should only change one thing at a time so that you know how that change affects the car and in general thats what I do. I just happened to have a setup Id started tweaking and those are the changes between the Texas Advanced and that one when I started.
+
+Tweaked setup results
+LF    22                  26.3                       198 177 148            89% 91% 98%
+RF    47                  58                          238 221 212           76% 79% 83%
+LR    27.5               33.3                       202 191 179          91% 91% 93%
+RR   47                   57.1                        217 212 209          84% 83% 86%
+
+The car started off a lot better into the corner but that only lasted a few laps. An easy throttle let the car roll through the center and thing could get a little dicey center off. Lap times were 31.1 for the best and were pushing 32 by the end of the run of 10 laps.
+
+Ok
+ it looks like we definitely have right front wear issues so lets try something there first.
+
+To try something I stood the RF tire up changing camber (1.9 -> 1.4)
+The car immediately felt better and i ran a 30.7 as my first hot lap. The car tended to oversteer more over the run getting progressively looser while still be hard to get into the corner
+
+LF  22                  26.2                         198 177 147              	90% 92% 98%
+RF 47                   57.7                         232 219 215              	82% 83% 84%
+LR 27.5                33.3                         202 192 180		92% 91% 94%
+RR 47                   57                            217  213  210           	 86% 84% 86%
+
+Much better wear rates and the RR is now much closer to the RF which has almost even tire wear now. So far so good.
+
+I still want the car to turn better without killing exit which is the trick. Ill increase the RR track bar a click and then work with the bump/ rebound as per the cheat sheet to try and dial in a better behaviour. I did the following.
+
++10	Clicks LF Bump
+-12	Clicks RF Rebound
++10	Clicks LR Rebound
+-12	Clicks RR Bump
++1	Click RR Track bar
+
+The car feels a lot better although you have to be careful the first few laps, as it is still a little loose off. I hope this gives a bit of understanding on how I go about setups and if you have any questions please let me know.
+
+Physics & Race Cars
+How to visualize what is really happening
+
+
+
+
+
+
+
+Traction Circle
+
+The traction circle is an effective way of visualizing how the car is working. Our racecars typically have 4 contact patches, where the tires meeting the track, at any given time.
+
+The contact patch has a limited amount of grip that can be used to stop the car, accelerate the car or make it stop. The more its doing one of these things, the less grip is available to do any of the others.
+The Racing Line
+How to get around the track
+
+To find the fastest lap times, it makes it easier if you break the track up into sections and then prioritize the sections. The sections will be corners leading on to the straights, with the most important corner being the one that leads onto the longest straight.
+
+The more speed you carry out of a corner, the faster you will go down the straight and the most time to be gained is on the longest straight.
+
+
+
+How Oval and Road racing differ
+
+
+Take this with a grain of salt but this is my view on how the two types of racing differ.
+
+Oval racing, especially in the real world, is a team event with a large emphasis on strategy. Where road racing is a team even with a large emphasis on strategy. What? Thats exactly what you said about oval racing.
+
+Ok well thats true enough but the way the teams work and the strategies tend to work out a lot differently.
+
+Oval racing, typically, has very short lap times with lots of laps. Its important to keep on the lead lap and get the car such that you can make a push for the win near the end of the race. There are more options for just riding and taking care of your stuff waiting for an opportunity to present itself. You generally have a lot of cars very close to each other and you must make allowances for that.
+
+Road racing tends to be more stretched out and as a driver you spend more time thinking about the track and how to get the most out of the car, than seeing what the folks around you are doing.
+
+Strategies tend to be more around tire life, and trying to leapfrog cars on the track through pit stops as there tends to be a narrower racing line and over taking can be more of a risk.
+
+
+
+
+Crew Chief Section
+
+What is a Crew Chief and what do they do?
+
+The Crew Chief position is very important in any race team. He is responsible for the building and set up of the car and the success on the weekend. Usually ably aided by between a couple and a couple dozen other team members.
+Working with a Crew Chief
+
+Two heads are better than one. To get the best out of a team you need to have a common language. We have tried to give a start on some language to get you and your crew chief on the same page.
+
+Once you can articulate to the team what the car is doing and to what degree, the team can come up with options on how to make it better.
+Working as a Crew Chief
+
+Drivers are passionate, they work in a hot, fast paced environment and they usually have no issue telling you whats what.
+
+The Trick is to get to the essence of whats going on with the car and work with the options you have available to make it better.
+Being your own Crew Chief
+
+Most racers start out doing their own wrenching. The concept of being your own crew chief really just means knowing what the various parts of the car do. What you have available to tweak on in any given session and thinking through what the car is doing. How it changes over time and what effect changing your driving style has on car performance.
+
+
+Cause & Effect
+What is really happening
+
+Straight-line instability - General
+
+Rear wheel toe-out, either static due to incorrect setting or dynamic due to bump steer.
+Vast lack of rear down force or overwhelming amount of front down force.
+Broken chassis or suspension member or mounting point.
+Wild amount of front toe-in or toe-out.
+
+Straight-line instability - Under hard acceleration
+
+Limited slip differential worn out or malfunctioning.
+Insufficient rear wheel toe-in.
+
+Straight-line instability  Car darts over bumps.
+
+Too much front to-in or toe-out
+Uneven front castor setting
+Uneven front shock forces or bump rubbers
+Front anti-roll bar miles too stiff
+
+Instability under braking  Front end darts or wanders
+
+Too much front brake bias
+
+Instability under braking  car wants to spin
+
+Too much rear brake bias
+Too much positive camber on the rear tires
+
+B  Response
+
+Car feels generally heavy and unresponsive
+
+Too much aerodynamic downforce
+
+Car feels sloppy, is slow to take a set in corners, rolls a lot
+
+Too little shock absorber damping
+Insufficient roll resistance or ride rate
+
+Car responds too quickly  has little feel  slides at slightest provocation
+
+Too little downforce
+Too stiff in either ride or roll resistance
+Too much shock
+Too much tire pressure
+
+C  Understeer
+
+Corner entry understeer  wont point in and gets progressively worse
+
+Common complaint
+Insufficient front track width
+Front roll stiffness to high
+Front roll center too low
+Insufficient front shock absorber bump resistance
+Excessive dynamic positive camber on outside front tire
+Braking too hard and too late
+Too little front roll resistance  Falling over on outside front due to track width ratio or diagonal load transfer. Can often be reduced by increasing front roll resistance even though doing so will increase lateral load transfer.
+
+Corner entry understeer  car initially points in and then washes out
+
+Too much front toe-in
+Insufficient front download
+Insufficient front roll camber compensation
+Non linear load transfer due to roll axis inclination
+Insufficient front wheel travel in droop
+Too little front shock bump resistance.
+
+Corner entry understeer  car points in and then darts
+
+Insufficient front wheel travel in either bump or rebound
+Too much front bump rubber
+Nose being sucked down due to ground effect
+
+Corner exit understeer  slow corners
+
+Big trouble. Often a function of excessive corner entry and mid-phase understeer followed by throttle application with understeer steerng lock which causes the driving thrust on the inside rear wheel to accentuate the understeer.
+
+First step must be to reduce the corner entry understeer. If the condition persists, increase the rear anti-squat and reduce the front shock rebound forces. Educate the driver and improve throttle response.
+
+
+
+
+
+
+D- OVERSTEER
+
+Corner entry oversteeer
+
+Ive heard of this one, but have not run into it unless something was broken. Possible cases include:
+
+Diabolical lock of rear downforce
+Broken or non-functioning outside rear shock or front anti-roll bar
+Severely limited rear suspension travel caused by interference
+Ridiculous rear spring or anti-roll bar
+A slight feeling of rear tippy-toe type hunting on corner entry can be due to excessive rear toe-in or to excessive rear rebound forces.
+
+Corner exit oversteer  gets progressively worse from the time that power is applied
+
+Worn out limited slip
+Insufficient rear spring, shock or bar allowing car to fall over on the outside rear
+Too much rear roll stiffness
+Too much rear camber
+Too little rear downforce
+Too little rear toe-in
+
+Corner exit oversteer  sudden  car takes its set and then breaks loose.
+
+Insufficient rear suspension travel
+Dead rear shock
+Too much rear bump rubber
+Too much throttle applied after drivers confidence level has been increased by car taking a set
+Sudden change in outside rear tire camber.
+
+SECTION TWO  CAUSE LISTED FIRST
+
+A  RIDE AND ROLL RATES
+
+Too much spring  overall
+
+Harsh and choppy ride. Car will not put power down on corner exit, excessive wheelspin. Much unprovoked sliding.
+Too much spring  front
+
+Initial understeer  although car may point into corners well. Front end breaks loose over bumps in corners. Front tires lock over bumps.
+
+Too much spring  rear
+
+Oversteer immediately upon power application coming out of corners. Excessive wheelspin.
+
+Too little sping  overall
+
+Car contacts race track a lot
+Floating ride with excessive vertical chassis movement
+Sloppy response
+Car is slow to take its set  may take more than one
+
+Too little spring  Front
+
+Chassis grounds under brakes
+Excessive roll on corner entry
+Initial understeer  wont point in.
+
+Too little spring  Rear
+
+Excessive acceleration squat and accompanying rear negative camber
+Car falls over on the outside rear tire as power is applied causing power oversteer.
+
+Too much anti-roll bar  overall
+
+Car will be very sudden in turning response and will have little feel
+Will tend to slide or skate rather than taking a set
+May dart over one wheel or diagonal bumps.
+
+Too much anti-roll bar  front
+
+Initial corner entry understeer which usually becomes progressively worse as the driver tries to tighten the corner radius.
+
+Too much anti-roll bar  Rear
+
+Corner exit oversteer. Car wont put power down but goes directly to oversteer, with or without wheelspin.
+Excessive sliding coming out of corners
+
+B  SHOCK ABSORBER FORCES
+
+Too much shock  overall
+
+Very sudden car with harsh ride, much sliding and wheel patter (chatter)
+Car doesnt absorb road surface irregularities but crashes over them
+
+
+Too much rebound adjustment
+
+Wheels do not return quickly to road surface after displacement. Inside wheel in a corner may be pulled off the road by the shock.
+Car may e jacked down in the long corners.
+
+Too much bump adjustment
+
+Initial bump reaction very harsh
+Initial chassis roll slow to develop
+Car may jack up in long corners
+
+Too little shock  overall
+
+Car floats a lot in ride and oscillates after bumps
+Response is slow and sloppy
+Chassis roll develops very quickly and, in extreme cases the chassis may even roll back after the initial roll has taken place
+
+Too little rebound adjustment
+
+Oscillates after bumps
+Does not put power down well
+
+Too little bump adjustment
+
+Initial bump reaction soft
+Car dives or squats a lot
+Car rolls quickly and may tend to fall over on the outside front during corner entry and outside rear during corner exit.
+
+Dead shock on one corner
+
+Surprisingly difficult for the driver to identify and/ or to isolate. At the rear will cause power oversteer in one direction only and at the front will cause initial understeer in one direction only.
+C  WHEEL ALIGNMENT
+
+Front toe-in  too much
+
+Car darts over bumps, under the brakes and during corner entry
+Car wont point into corners or, if extreme, may point in very quickly and then wash out.
+
+Front to-out  too much
+
+Car wanders under the brakes and may be somewhat unstable in a straight line. Especially in response to one wheel or diagonal bumps and wind gusts
+May point into corners and then refuse to take a set.
+
+Rear toe-in  too much
+
+Rear feels light and unstable on corner entry
+
+Rear toe-in  too little
+
+Power on oversteer-during corner exit
+
+Rear toe-out  any
+
+Power oversteer during corner exit or in a straight line.
+Straight line instability.
+
+Front wheel castor  too much
+
+Excessive physical steering effort accompanied by too much self return action and transmittal of road shocks to drivers hands
+
+Front wheel castor  too little
+
+Car too sensitive to steering
+Too little steering feel, self return and feedback
+
+Front wheel castor, uneven
+
+Steering effort harder in one direction than in the other.
+Car swerves in one direction (toward the side with the high carstor setting) in a straight line.
+
+Camber, too much negative.
+
+Inside of tire excessively hot or wearing too rapidly. At the front this will show up as reduced braking capability and at the rear as reduced acceleration capability. Depending on the race track and the geographic location of the tire measuring point inside tire temperature should be 10F to 25F hotter than outside.
+
+Camber, too much positive
+
+Outside of tire will be hot and wearing. This should never be and is almost always caused at the rear by running too much static positive camber in an effort to prevent excessive negative under the influence of the wing at high speed. Will cause corner exit oversteer and reduced tractive capacity. If extreme, may cause corner entrance instability.
+
+At the front it is usually caused by excessive chassis roll or by insufficient roll camber compensation in the suspension linkage and will cause understeer after the car has pointed into corner.
+
+Bump steer, front  too much toe-in in bump
+
+Car darts over bumps and understeers on corner entry
+
+Bump steer, front  too much toe-out in bump
+
+Wanders under braking and may dart over one wheel bumps or in response to wind gusts. Understeer after initial point In on corner entry.
+
+Bump steer, rear  too much toe-in in bump
+
+Roll understeer on corner entry
+Tippy-toe rear wheel instability on corner entry
+Darting on application of power on corner exit
+
+Bump steer, rear  toe-out in bump  any
+
+Same as static toe-out but lesser effect  oversteer on power application.
+
+D  SUSPENSION GEOMETRY
+
+Rear roll center too low  or front too high
+
+Roll axis too far out of parallel with mass centroid axis leading to non-linear generation of chassis roll and lateral load transfer. In this case the tendency will be toward too much load transfer at the rear, which will cause oversteer.
+
+Front roll center too low  or rear too high
+
+Same as above, but in opposite direction, tending toward corner entry understeer and three wheeled motoring on comer exit.
+
+Front track width too narrow in relation to rear
+
+Car tends to trip over its front feet during slow and medium speed corner entry evidenced by lots of understeer. Quite common in present generation of English kit cars. Crutch is to increase front ride and roll rsisitance and to raise front roll center. Fix would be t increase front track width.
+
+E  TIRES
+
+Too much tire pressure
+
+Harsh ride  excessive wheel patter, sliding and wheelspin. High temperature reading at center of tire.
+
+Too little tire pressure
+
+Soft and mush response, high tire temperatures with dip at center of tread. Reduced footprint area and traction.
+
+Front tires going off
+
+Gradually increasing understeer. During the race, the only thing that the driver can do about this is to change his lines and driving technique to nurse the front tires. If we know that it is liable to happen during the course of a race, we can st the car up closer to oversteer balance than would be optimum to compensate for it.
+
+Rear tires going off
+
+Same as above but in the oversteer direction. Driver adjustable anti-roll bars come in handy here.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Setup Guides
+
+Handy hints on getting the most out of your virtual rides.
+
+Here are a couple of specific car guides that I have written for iRacing cars. There are several other guides that Ive posted with permission on the site, but didnt want to put in the book as they arent my work.
+Dallara Indycar Guide  Oval
+
+Introduction
+
+The default iRacing oval setups carry a lot of wing and are quite stable to drive. The problem is theyre also a lot slower than folks are generally running in the series.
+
+Over the last few seasons there have been some great setups posted in the forums, while some were very fast, I found a lot of them to feel funky, twitchy or downright dangerous.
+
+This guide is an attempt to outline how to adjust the car and what makes a fast setup. This is a community effort and Ill post updates as folks chime in.
+
+Indycar adjustments
+
+Front Springs
+Normal range for the front springs are 500  1000 lbs, in 25 lb increments
+As well as helping to set the ride height and rake, springs help with mitigating body roll along with the shocks and ARBs. Stiffer springs make for more responsive handling with softer springs helping with grip.
+
+Shocks
+A lot of fine-tuning is done with the bump and rebound of the shocks on the circuit and teams spend a lot of time with it. What they have that we dont is telemetry showing where the tires are losing traction.
+
+I have some base bump and rebound settings that feel pretty good. Ill work on the track, turning laps and looking for things that can be helped.
+Some folks are just running 0?s all round for bump, rebound. Im still trying to find a balance where I can have some adjust-ability in the car.
+
+Anti Roll Bars
+The front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns. Both the front and rear ARBs are adjustable in cockpit.
+A stiffer front ARB will help when changing direction and initial turn in.
+
+Camber
+The latest thinking is to run more camber on the front left than required to get even temps. This helps drag the car into the corner and helps with general handing. I try to keep right front temps within 10 degrees across the tire with the inside being a little hotter than the outside.
+
+Caster
+Caster effects the twisting of the chassis as the wheel is turned. Caster rotates the front geometry as the wheel is turned. More caster helps with turning the car at the expense of rear grip.
+
+Toe In/ Out
+Toe In    helps with straight line stability
+Toe out  helps with initial turn in
+While a little is good, more is not always better. Excessive toe in/ out will greatly affect tire wear.
+The majority of the setups Ive seen have been running a +7 -7 Rear steer setup. Feel free to jump in if youve played with this setting.
+
+Rear Springs 400  600
+Shocks
+Arb  limit body roll
+Tries to torque the bar when turning
+
+Camber
+Rear cambers help the car turn in conjunction with the amount of rear steer dialed into the setup. I aim for a little higher temps on the inside of the track, so outside of left rear and inside of right rear. If the temp spread is higher than 10 Ill stand the tire up to try and even out the temps.
+
+Ride Height
+As low as you can get it, without dragging too much. Ride height is more determined by rake
+ see below.
+
+Rake
+Rake is the difference in ride heights front relative to rear. More rake (bigger difference between rear and front ride height) = looser car, Less rake = more under steer. The key is trying to balance the car and be able to control balance during the fuel burn by using the front and rear anti-roll bars in conjunction with the weight-jacker.
+
+There a couple of schools of thought on oval rake settings. A high nose, will lower the rear wing and may allow for a reduced wing angle and a higher top speed while sacrificing a little handling.
+Its a matter of balancing speed with drafting, you need a car that is fast alone and while in the pack as the majority of the tracks featured on the IndyCar schedule have drafting to a greater or lesser extent.
+
+Tire pressures
+Tire acts a spring, with softer tires generally offering increased grip. The aim is to have somewhat even tire temperatures across the tires.
+
+I have some further thoughts on tire temps with regards to camber etc
+ more to come after further testing.
+
+Brake Bias
+Locking up the rears usually leads to a quick swapping of ends and the air being filled with expletives. While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things.
+
+While on short ovals such as Milwaukee you will use brake to help rotate the car, a rearward brake bias will make life difficult when coming into the pits.
+
+Weight Jacker
+The weight-jacker is a setting somewhat akin to wedge on a stock car. The main difference is that the driver can adjust weight-jacker while on the track. There are even rumours of some drivers adjusting weight-jacker in between corners to get the most out of a lap.
+
+Increasing weight-jacker makes the car looser. The weight-jacker goes from -15 to 15. Bear in mind that the setup keeps the last weight-jacker settings and can cause a setup to fail tech in the garage.
+
+I try to get the car setup to where its a smidge free with the weight-jacker set to 0. When I leave the pits or at race start, Ill set it to -1 to add a little push to the car for the first lap while the tires are cold.
+Important to note that just 1 click of weight-jacker can have drastic effects on the amount of over/ understeer in the car. Its a brave soul who will click it more than once at a time.
+
+Driving Style
+
+The rake tends to increase as the fuel burns off which leads to more over-steer through the run. This can be countered by increasing the weight-jacker as the race goes on. I tend to increase the weight jacker by 1 click every 6  10 laps depending on how much the car is pushing on corner exit.
+
+The front ARB also can be lowered or rear ARB raised as the run goes if fitted.
+
+
+Ford Mustang FR500S Setup Guide
+
+
+Basic Shock Tuning Suggestions
+ 	Front	 	Rear
+ 	Comp	Reb	Comp	Reb
+Straightaway Bouncing - all damping levels are generally low. In
+some cases the adjustments could be too firm if the car is overreacting to small inputs	+	+	+	+
+Straight Line Braking - Front Lockup	-
+Straight Line Braking - Rear Lockup	+	 	 	-
+Trail Braking - Slow Turn in Response	+	 	 	+
+Trail Braking - Understeer	-	 	 	+
+Trail Braking - Oversteer	+	 	 	-
+Turn In (No Braking) - Understeer	 	-	 	+
+Turn In (No Braking) - Oversteer	 	+	 	-
+Steady State Turning - Understeer	-	-	+	+
+Steady State Turning - Oversteer	+	+	-	-
+Corner Exit - Understeer	 	-	+
+Corner Exit - Oversteer	 	+	-
+Straight Line Acceleration - Lack of Traction	 	-	-
+* - Once the vehicle is steady-state (no pitch/roll) in a turn, damper movements are no longer influencing the behavior.
+These are basic, general guidelines on how to tune different issues with dampers. There are other items to tune that can also help with your optimal set- up in different areas. Tire Pressures, alignment settings, ride heights and sway bar adjustments can also address some of the same issues. Every track will be a series of compromises in different areas to get the fastest vehicle set-up for the racing conditions, remember weather and the time of day can also be variables.
+
+Driving Style
+
+
+
+V8 Supercar Guide
+
+Introduction
+
+Basic Shock Tuning Suggestions
+	Front		Rear
+	Comp	Reb	Comp	Reb
+Straightaway Bouncing  all damping levels are generally low. In
+some cases the adjustments could be too firm if the car is overreacting to small inputs	+	+	+	+
+Straight Line Braking  Front Lockup	-
+Straight Line Braking  Rear Lockup	+			-
+Trail Braking  Slow Turn in Response	+			+
+Trail Braking  Under steer	-			+
+Trail Braking  Over steer	+			-
+Turn In (No Braking)  Under steer		-		+
+Turn In (No Braking)  Over steer		+		-
+Steady State Turning  Under steer	-	-	+	+
+Steady State Turning  Over steer	+	+	-	-
+Corner Exit  Under steer		-	+
+Corner Exit  Over steer		+	-
+Straight Line Acceleration  Lack of Traction		-	-
+
+Front Springs
+
+Normal range for the front springs are 500  1000 lbs, in 25 lb increments
+As well as helping to set the ride height and rake, springs help with mitigating body roll along with the shocks and ARBs. Stiffer springs make for more responsive handling with softer springs helping with grip.
+
+Shocks
+
+A lot of fine-tuning is done with the bump and rebound of the shocks on the circuit and teams spend a lot of time with it. What they have that we dont is telemetry showing where the tires are losing traction.
+I have some base bump and rebound settings that feel pretty good. Ill work on the track, turning laps and looking for things that can be helped. A good example of this is there is a large bump at the top of the rise at Road Atlanta before the downhill to the start / finish line. I was finding the rear jumping out at me, so I have stiffened the rebound to slow down the speed at which the shock comes back. This has the added benefit of helping with hitting the curbs, which are a good way to pick up time at Road Atlanta.
+
+
+Roll Center
+
+We dont get a front roll center adjustment on the iRacing version of the FG01, however working with all the front geometry to get a good feel is important.
+
+Anti Roll Bars
+
+The front Anti Roll Bar ties the front wheels together and controls how the wheels work together through the turns. Both the front and rear ARBs are adjustable in cockpit. I like to feel what the front is doing, which means I run a softer front that some. A stiffer front ARB will help when changing direction and initial turn in.
+
+Camber  -6.0
+
+The V8?s run a lot of camber, especially at the front. The default starting point is -6.0. This helps front grip at turn in and through the corners at the expense of stopping distance under braking. I tend to try and get tire temps fairly even across the tires, depending on the track. At silverstone, the long straights give the outer edges time to cool, so tire temps tend to be a little off here. You still need a lot of camber to help through the corners, and the lack of big braking areas mean you arent sacrificing too much in braking distance.
+
+Caster
+
+Caster effects the twisting of the chassis as the wheel is turned. Caster rotates the front geometry as the wheel is turned. More caster helps with turning the car at the expense of rear grip. I try to balance the caster with the Watts linkage at the rear to help the car turn through different turns at a track. Silverstone was a good example here as a lot of caster helped the car through the slow corners while letting me run a lower rear Watts linkage that gave better high speed grip at the rear for the fast right hand corners.
+
+At Road Atlanta, there are more medium speed corners that could use more rear roll center/ higher Watts Linkage, so I reduced the caster so maintain balance through the turns.
+
+Toe In/ Out
+
+Toe In    helps with straight-line stability
+Toe out  helps with initial turn in
+While a little is good, more is not always better. Excessive toe in/ out will greatly affect tire wear.
+
+Rear Springs 200  500
+
+Shocks
+
+Roll Center/ Watts Linkage
+
+Lower   reduced body roll  more traction
+Higher increased body roll  better turning
+
+Arb 
+
+limit body roll tries to torque the bar when turning
+
+Camber
+
+Rear camber is usually around -2.0 although I have seen much more camber used on setups. More camber on the rear will help get the car through the corners however it can lead to increased tire wear, reduced straight line grip and reduced stopping distances with the rears locking up easier due to reduced grip.
+
+Ride Height
+
+Front ride height is generally around 3?, much lower than this causes the splitter to hit the ground under heavy braking.
+
+Rear ride height is usually 1  1.5? higher than rear to help the car turn.
+Higher ride heights will generate more body roll.
+
+To adjust the ride height adjust spring perch at each corner.
+A lot of setups have uneven ride heights right to left due to the live axle moving the chassis under acceleration. Generally a little more right side weight to counter balance the torque going through the drive train.
+
+Rake
+
+Rake is the difference in ride heights front relative to rear. More rake (bigger difference between rear and front ride height) = looser car, Less rake = more understeer. The key is trying to balance the car and be able to control balance during the fuel burn by using the front and rear anti-roll bars.
+
+Due to the heavy nature of the car and the relatively soft rear springs used, rake will increase as fuel burns off. These cars carry around 38g/ 120l fully loaded which is a lot of weight to shift through a fuel run.
+
+This means that the Falcon tends to get looser through the run, especially when combined with rear tire wear.
+
+Tire pressures
+
+Tire acts a spring, with softer tires generally offering increased grip. The aim is to have even tire temperatures across the tires, although this is somewhat dependent on the type of track. A track with a lot of straights, compared to corners will see the outer edges cooling between corners even though the corner grip is correct.
+Aim for around 200 f across the tires for optimum grip.
+
+Brake Bias
+
+Locking up the rears usually leads to a quick swapping of ends and the air being filled with expletives. While a rearward bias will help you turn the car getting into the corner, too much will lead to bad things. Something to also take into consideration is that as fuel burns off the rear of the car will have less stopping power and its a good idea to creep the bias forward as the race progresses.
+
+Driving Style
+
+Ford Falcon FG01 is a big, heavy under tired sedan. With a live rear axle and lots of power it rewards a certain driving style.
+
+Back the corners up; get it stopped in a straight line before turning in. The live rear end tends to push on corner entry so getting it slowed down before turn in is vital in saving the front tires.
+
+Roll the car through the corners feeding the power on gently, again the nature of the live axle is to be tail happy on corner exit, this requires a gentle application of power after the apex and full noise applied once the car is pointed down the next straight.
+
+The rake tends to increase as the fuel burns off which leads to more over steer through the run. This can be countered by lowering the rear ARB as the race goes on. I tend to lower the rear ARB by 1 click every 6 laps or so depending on how bad the rear tires are being abused. The front ARB also can be stiffened as the run goes although I tend to start it at 5 and lowered it to 4 as the front tires lose their initial grip.
+
+
+Setup Sheets
+Handy printable sheets for tracking setup changes
+
+The setup sheets are updated as the sim evolves. The latest revisions can be found at
+
+www.bustawrench.com/iracing
+
+
+
+iRacing Trucks Setup Sheet
+
+Track:________________Setup:_________________Date:____________
+
+                                              Front:
+
+Ballast Forward:______
+     Nose Weight:______
+     Toe-in:______
+         Front Brake Bias:______
+  Sway Bar Size:______
+          Sway Bar Arm Length:______
+    Left Bar End Offset:______
+        Left Bar End Clearance:______
+
+        Left Front:                                                        Right Front:
+        Corner Weight:______                                         Corner Weight:______
+            Ride Height:______                                             Ride Height:______
+Spring Perch Offset:______                                 Spring Perch Offset:______
+             Spring Rate:______                                             Spring Rate:______
+       Shock Stiffness:______                                       Shock Stiffness:______
+                   Camber:______                                                    Camber:______
+                     Caster:______                                                       Caster:______
+
+        Left Rear:                                                         Right Rear:
+        Corner Weight:______                                        Corner Weight:______
+            Ride Height:______                                             Ride Height:______
+Spring Perch Offset:______                                 Spring Perch Offset:______
+             Spring Rate:______                                              Spring Rate:______
+       Shock Stiffness:______                                        Shock Stiffness:______
+     Left Rear Toe-in:______                                      Left Rear Toe-in:______
+                   Camber:______                                                    Camber:______
+
+
+                                             Rear:
+                                       Fuel Fill To:______
+                                    Cross Weight:______
+                                 Rear End Ratio:______
+                                        Track Bar Height:______
+Useful Stuff
+How to find help
+
+members.iracing.com/jforum  The iRacing forum
+
+www.bustawrench.com - My site is chock full of interesting facts and figures.
+
+Metric to Imperial conversion chart
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Index
+
+
+
+
+
+
+
+
+
+
+
+
+To add further chapters
+Add Section Breaks
+Create another section break by choosing Page Layout > Breaks > Next Page. Repeat the process of inserting the chapter title, subheading and body text for Chapter 2 and format them using Heading 1, Heading 2 and Normal styles.
+
+Create Chapter 3 the same way and then include a note in the eBook template telling a user how to create subsequent chapters for their book
+
+	Silverado	Truck	Setup 	Sheet
+		Ballast Forward
+		Nose Weight
+		Toe-in
+		Front Brake Bias
+		Sway Bar Size
+		Sway bar arm length
+		Left bar end offset
+		Left bar end clearance
+Corner Weight				Corner Weight
+Ride Height				Ride Height
+Spring Perch Offset				Spring Perch Offset
+Spring Rate				Spring Rate
+Shock Stiffness				Shock Stiffness
+
+
+
+
+
+
+
+Appendix
+
+Bibliography
+
+Wikipedia
+Drive to Win
+Tune to Win
+Racecar Vehicle Dynamics

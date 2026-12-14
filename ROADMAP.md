@@ -129,15 +129,16 @@ Source material exists but has no structured pipeline yet.
 | Asset | Path | Size | Format | Status |
 |-------|------|------|--------|--------|
 | Racing mega-corpus | `data/incoming/racing_mega_corpus_bpe8k.pt` | 10 MB, ~2.6M BPE tokens | int32 token array | Tokenized, verified on disk |
-| Q&A generation script | `scripts/generate_qa.py` | — | Python | Produces Alpaca-format JSONL |
-| Curated QA pairs | (in-script) | 15 pairs | Python list | Braking, setup, driving technique, weather, race craft, mental game, track-specific |
+| Source doc | `data/racing_finetune/racing_corpus_consolidated.txt` | 57K chars, 647 non-blank lines | UTF-8 plain text | Cleaned from Word .docx → txt conversion, encoding fixed |
+| Q&A generation script | `scripts/generate_qa.py` | — | Python | Produces Alpaca-format JSONL (fixed: switched chapter→paragraph split) |
+| Curated QA pairs | (in-script) | 14 pairs | Python list | Braking, setup, driving technique, weather, race craft, mental game, etc. |
 | Question templates | (in-script) | 10 categories, ~50 templates | Python dict | Covers tire/brake/setup/driving/racecraft/telemetry/mental/weather/track |
 
-Expected output from running `generate_qa.py`: template-extracted pairs + 15 curated pairs,
-total likely 100-500 pairs depending on corpus size at `data/racing_finetune/racing_corpus_consolidated.txt`.
-
-Note: the expected corpus path (`data/racing_finetune/...`) doesn't exist yet — needs to be
-placed or generated before `generate_qa.py` can run its template mode.
+Done 2026-12-12: Generated `data/racing_finetune/racing_qa.jsonl` with **162 Q&A pairs**
+(148 template-extracted + 14 curated) in Alpaca format. Also written as
+`racing_qa_alpaca.json` for downstream compatibility. Quality: paragraph-level extraction
+from ~57K char sim racing guide; generic questions matched by keyword category. Sufficient
+for initial LoRA verification run. Augmentation needed later for specificity.
 
 #### Pipeline plan
 
@@ -161,7 +162,7 @@ No finetune infrastructure exists. Build in this order:
 
 #### What counts as done
 
-- [ ] `generate_qa.py` produces output file with ≥100 Q&A pairs
+- [x] `generate_qa.py` produces output file with ≥100 Q&A pairs (162 achieved)
 - [ ] LoRA adapter trains for ≥1 epoch without OOM or NaN
 - [ ] Merged checkpoint loads and generates coherent racing content
 - [ ] Base capability preserved (re-run eval sweep, FORMAT score unchanged or improved)

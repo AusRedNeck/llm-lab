@@ -33,8 +33,8 @@ def load_corpus(path):
 def split_into_sections(text):
     """Split corpus into topical sections."""
     sections = []
-    # Split on ## headers or === separators
-    parts = re.split(r'\n(?:## (?:SOURCE: )?[A-Z]|={3,})', text)
+    # Split on chapter headers (CHAPTER ONE, CHAPTER TWO, etc.) or ## headers or === separators
+    parts = re.split(r'\n(?:CHAPTER\s+\w+|##\s+|={3,})', text)
     for part in parts:
         part = part.strip()
         if len(part) > 200:
@@ -283,19 +283,21 @@ def main():
 
     print(f"Loading corpus: {corpus_path}")
     corpus = load_corpus(corpus_path)
-    sections = split_into_sections(corpus)
-    print(f"  {len(sections)} sections, {len(corpus):,} chars")
+    
+    # Use paragraph-level extraction since the document has no per-chapter sections
+    paragraphs = split_into_paragraphs(corpus, min_len=100)
+    print(f"  {len(paragraphs)} paragraphs, {len(corpus):,} chars")
 
     all_qa = []
 
-    # 1. Template-based extraction
+    # 1. Template-based extraction from paragraphs
     print("\nExtracting facts from corpus...")
-    for i, section in enumerate(sections):
-        facts = extract_facts_from_section(section)
-        qa_pairs = generate_qa_from_facts(facts, section)
+    for i, para in enumerate(paragraphs):
+        facts = extract_facts_from_section(para)
+        qa_pairs = generate_qa_from_facts(facts, para)
         all_qa.extend(qa_pairs)
         if facts:
-            print(f"  Section {i}: {len(facts)} facts -> {len(qa_pairs)} Q&A pairs")
+            print(f"  Para {i}: {len(facts)} facts -> {len(qa_pairs)} Q&A pairs")
 
     # 2. Add curated pairs
     all_qa.extend(CURATED_QA)
@@ -308,7 +310,7 @@ def main():
         print("\nLLM-assisted Q&A generation...")
         try:
             from hermes_tools import execute_code
-            llm_qa = generate_llm_qa(corpus, sections)
+            llm_qa = generate_llm_qa(corpus, paragraphs)
             all_qa.extend(llm_qa)
             print(f"LLM Q&A: {len(llm_qa)} pairs")
         except Exception as e:
